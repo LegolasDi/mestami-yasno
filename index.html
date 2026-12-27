@@ -47,7 +47,39 @@ dialog .chips{margin:15px 0}
 @media(max-width:375px){.focus{font-size:14px}.picking .focus{gap:2px}.meter output{min-width:39px}}
 @media(max-height:735px){.picking main{gap:5px}.picking .wheel{width:min(94%,34dvh)}}
 #rain{animation-play-state:paused}body:not(.home) #mist,body:not(.home) #shine{animation-play-state:paused}
-</style><div id=lake></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main>
+
+.friend{display:flex;align-items:center;flex-direction:column;gap:8px;margin-top:1vh}
+.home .friend .kumi{margin:0}
+.speech{font-size:15px;line-height:1.3;color:#163447;background:#fffef6d9;box-shadow:0 4px 18px #284d6621;border:1px solid #fff;border-radius:21px;padding:10px 17px;max-width:310px;position:relative;text-wrap:balance}
+.speech:before{content:"";position:absolute;top:-7px;left:calc(50% - 7px);border:7px solid transparent;border-top:0;border-bottom-color:#fffef6}
+[data-mood=rest] .look i{height:6%;background:none;border-bottom:3px solid #24364a;box-shadow:none}
+[data-mood=warm] .look:before,[data-mood=warm] .look:after{content:"";position:absolute;top:60%;left:27%;width:13%;height:12%;background:#ed967d99;filter:blur(4px);border-radius:100%}
+[data-mood=warm] .look:after{left:60%}
+[data-mood=peek] .look{left:4%}
+.home h1{margin-top:2.5svh}
+.home .cta{margin-bottom:2.2svh}
+.home main{gap:11px}
+nav{padding:5px}nav button{padding:6px 0;font-size:clamp(11px,3.1vw,14px);white-space:nowrap}
+#hear{display:grid;place-items:center;padding:10px}
+#quiet{margin:0 auto;padding:5px 12px;font-size:14px}
+#quiet[hidden]{display:none}
+#soundPanel label{display:grid;gap:10px}
+#soundPanel input{width:100%;height:38px;accent-color:var(--pine)}
+#soundPanel form{margin-top:15px}
+footer{position:relative;width:min(100%,500px);margin:auto;padding:15px 24px calc(15px + env(safe-area-inset-bottom));font-size:12px;text-align:center;text-wrap:balance;color:#294253;background:#f5f7f3e0}
+.guide{text-align:left;padding:22px;line-height:1.55}
+.guide p{margin:10px 0 19px}
+.guide div{background:#dfede7;border-radius:15px;padding:14px;color:#124e44;font-weight:600}
+.picker{display:grid;gap:7px}
+.picker select{font:inherit;color:inherit;padding:13px;background:#ffffffe0;border:1px solid white;border-radius:16px}
+details a{color:#194f49}
+details summary{cursor:pointer;min-height:40px}
+.marks{padding:5px 10px}.marks>div{display:flex;align-items:center}.marks button:first-child{text-align:left;flex:1}.marked{color:var(--pine);font-weight:600}
+.body{height:min(29dvh,300px)}
+.body [data-zone]{-webkit-tap-highlight-color:transparent}
+@media(max-height:730px){.home main{gap:7px}.home h1{margin-top:1vh;font-size:28px}.home .friend .kumi{width:145px}.speech{font-size:14px}.home .cta{margin-bottom:1vh}}
+@media print{footer,#quiet,#soundPanel{display:none}}
+</style><div id=lake></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main><footer>Создано ведущим клиническим психологом Калмыковым Дмитрием Алексеевичем</footer>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),key='mestami-yasno.v1',split=s=>s.split('|'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),date=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),today=()=>date(new Date)
 let entries=[],available=true,still=false
@@ -62,15 +94,16 @@ $('#rain').style.animationPlayState=sad?'running':'paused';$('#rain').style.opac
 $('#shine').style.animationDuration=(8-(anger+fear)/4)+'s';$('#shine').style.opacity=calm/12+.25}
 const btn=(label,act,cls='',extra='')=>'<button type=button class="'+cls+'" onclick="'+act+'" '+extra+'>'+label+'</button>',go=n=>'render('+n+')',back=n=>'<div class=row>'+btn('‹ Назад',go(n))+btn('Закрыть','closeDraft()')+'</div>',head=t=>'<h1>'+t+'</h1>'
 function closeDraft(){if(!Object.keys(draft.feel).length||confirm('Закрыть без сохранения?')){fresh();render(0)}}
-function nav(){return '<nav>'+['Сегодня','Дневник','Обо мне'].map((x,i)=>btn('<svg width=25 height=25 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.6 stroke-linejoin=round><path d="'+['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 5H21V21H3ZM3 10H21M8 2V7M16 2V7','M4 21Q4 13 12 13T20 21M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7'][i]+'"/></svg>'+x,go([0,6,7][i]),viewIndex===[0,6,7][i]?'active':'')).join('')+'</nav>'}
+function nav(){return '<nav>'+['Сегодня','Дневник','Эмоции','Обо мне'].map((x,i)=>btn('<svg width=25 height=25 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.6 stroke-linejoin=round><path d="'+['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 5H21V21H3ZM3 10H21M8 2V7M16 2V7','M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21','M4 21Q4 13 12 13T20 21M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7'][i]+'"/></svg>'+x,go([0,6,9,7][i]),viewIndex===[0,6,9,7][i]?'active':'')).join('')+'</nav>'}
 function greet(el){
+ speak(el)
  if(still||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  el.classList.add('happy')
  clearTimeout(el.timer)
  el.timer=setTimeout(()=>el.classList.remove('happy'),830)
 }
-const cloud='<button class="kumi" aria-label="Поприветствовать Куми" onclick="greet(this)"><span class="puff"><img src="kumi-light.png" draggable="false" alt="" fetchpriority="high"><span class="look"><i></i><i></i></span></span></button>'
-function home(){return '<div class=row><span style="width:44px"></span><h2>Местами ясно</h2>'+btn('⚙',go(7),'','aria-label="Настройки"')+'</div>'+head('Какая у вас сейчас погода внутри?')+cloud+'<div class=push></div>'+btn('Отметить состояние','fresh();render(1)','cta')+nav()}
+const cloud='<button class="kumi" aria-label="Поприветствовать Кими" onclick="greet(this)"><span class="puff"><img src="kumi-light.png" draggable="false" alt="" fetchpriority="high"><span class="look"><i></i><i></i></span></span></button>'
+function home(){return '<div class=row>'+btn(soundIcon(),"document.getElementById('soundPanel').showModal()",'','id="hear" aria-label="Звуки природы. '+audioNames[scene]+'"')+'<h2>Местами ясно</h2>'+btn('⚙',go(7),'','aria-label="Настройки"')+'</div>'+head('Какая у вас сейчас погода внутри?')+friend()+'<div class=push></div>'+btn('Отметить состояние','fresh();render(1)','cta')+nav()}
 const fourth=split('Ликование|Ярость|Ужас|Уныние|Безмятежность|Азарт')
 groups.forEach((_,i)=>words[i].push(fourth[i]))
 const extras=['Стыд','Вина','Нежность',...words[6].filter(x=>x!=='Восторг')]
@@ -135,15 +168,15 @@ function wheel(){
 function chips(list,arr,fn){return '<div class=chips>'+split(list).map(w=>btn(w,fn+"('"+w+"')",arr.includes(w)?'on':'')).join('')+'</div>'}
 function choose(w){let a=viewIndex===2?(draft.body[zone]??=[]):viewIndex===3?draft.context:draft.need;if(a.includes(w))a.splice(a.indexOf(w),1);else a.push(w);if(!a.length&&viewIndex===2)delete draft.body[zone];render(viewIndex,true)}
 function setZone(w){zone=w;render(2,true)}
-function next(n){return '<div class=push>'+btn(n===4?'Сохранить запись':'Далее',n===4?'save()':go(n+1),'cta')+btn(n===4?'Сохранить без потребностей':'Пропустить','skip('+n+')','plain')+'</div>'}
+function next(n){return '<div class=push>'+btn(n===4?'Сохранить запись':'Далее',n===4?'save()':go(n+1),'cta')+(n===2&&Object.keys(draft.body).length?'':btn(n===4?'Сохранить без потребностей':'Пропустить','skip('+n+')','plain'))+'</div>'}
 function skip(n){if(n===2)draft.body={};if(n===3){draft.context=[];draft.note=''}if(n===4){draft.need=[];save()}else render(n+1)}
 function bodyMap(){let zones=[['Голова',100,28,27,28],['Горло',100,62,12,10],['Плечи',61,78,26,16],['Плечи',139,78,26,16],['Грудь',100,108,34,26],['Живот',100,165,32,31],['Руки',38,163,21,65],['Руки',162,163,21,65],['Ноги',100,295,49,96]]
-return back(1)+head('Где вы это ощущаете?')+'<svg class=body viewBox="0 0 200 400"><defs><linearGradient id=b><stop stop-color="#7795b2"/><stop offset=".5" stop-color="#c1d8e4"/><stop offset="1" stop-color="#829fba"/></linearGradient><radialGradient id=g><stop stop-color="#fe8e69"/><stop offset="1" stop-color="#ffab81" stop-opacity="0"/></radialGradient></defs><path fill="url(#b)" stroke="white" stroke-width="2" d="M100 3C68 3 75 40 86 51L85 62Q49 65 47 81L20 217Q19 238 35 220L64 111Q71 146 59 184L65 281L74 369Q48 392 86 388L96 285L100 222L104 285L114 388Q151 392 126 369L135 281L141 184Q129 146 136 111L165 220Q181 238 180 217L153 81Q151 65 115 62L114 51C125 40 132 3 100 3Z"/>'+zones.map(([w,x,y,rx,ry])=>'<ellipse data-zone="'+w+'" onclick="setZone(\''+w+'\')" cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+(zone===w||draft.body[w]?'url(#g)':'transparent')+'"/>').join('')+'</svg><div><select aria-label="Область тела" style="font:inherit;padding:8px;border-radius:12px" onchange="setZone(this.value)">'+[...new Set(zones.map(z=>z[0]))].map(w=>'<option '+(zone===w?'selected':'')+'>'+w+'</option>').join('')+'</select></div>'+chips('Напряжение|Тепло|Тяжесть|Сжатие|Дрожь|Лёгкость|Холод',draft.body[zone]||[],'choose')+next(2)}
+return back(1)+head('Где вы это ощущаете?')+'<small>Коснитесь области и отметьте ощущения. Можно выбрать несколько областей.</small>'+'<svg class=body viewBox="0 0 200 400"><defs><linearGradient id=b><stop stop-color="#7795b2"/><stop offset=".5" stop-color="#c1d8e4"/><stop offset="1" stop-color="#829fba"/></linearGradient><radialGradient id=g><stop stop-color="#fe8e69"/><stop offset="1" stop-color="#ffab81" stop-opacity="0"/></radialGradient></defs><path fill="url(#b)" stroke="white" stroke-width="2" d="M100 3C68 3 75 40 86 51L85 62Q49 65 47 81L20 217Q19 238 35 220L64 111Q71 146 59 184L65 281L74 369Q48 392 86 388L96 285L100 222L104 285L114 388Q151 392 126 369L135 281L141 184Q129 146 136 111L165 220Q181 238 180 217L153 81Q151 65 115 62L114 51C125 40 132 3 100 3Z"/>'+zones.map(([w,x,y,rx,ry])=>'<ellipse data-zone="'+w+'" onclick="setZone(\''+w+'\')" cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+(draft.body[w]?'url(#g)':zone===w?'#39767444':'transparent')+'"/>').join('')+'</svg><div><select aria-label="Область тела" style="font:inherit;padding:8px;border-radius:12px" onchange="setZone(this.value)">'+[...new Set(zones.map(z=>z[0]))].map(w=>'<option '+(zone===w?'selected':'')+'>'+w+'</option>').join('')+'</select></div>'+chips('Напряжение|Тепло|Тяжесть|Ватность|Сжатие|Дрожь|Лёгкость|Холод',draft.body[zone]||[],'choose')+bodySummary()+next(2)}
 function context(){return back(2)+head('С чем это связано?')+chips('Работа|Отношения|Семья|Здоровье|Мысли|Воспоминания|Отдых|Другое|Не знаю',draft.context,'choose')+'<textarea maxlength=600 rows=4 placeholder="Заметка по желанию" oninput="draft.note=this.value">'+esc(draft.note)+'</textarea><small>Тестовая версия. Не указывайте личные сведения.</small>'+next(3)}
 function needs(){return back(3)+head('В чём вы сейчас нуждаетесь?')+chips('Отдых|Безопасность|Поддержка|Близость|Понимание|Личное пространство|Признание|Свобода выбора|Другое|Пока не понимаю',draft.need,'choose')+next(4)}
 function persist(arr){try{localStorage.setItem(key,JSON.stringify(arr));entries=arr;return true}catch{alert('Не удалось записать изменения. Проверьте доступ к хранилищу.');return false}}
 function save(){if(!available){alert('Хранилище недоступно. Запись не сохранена.');return}if(!entries.length&&!confirm("Пробная версия сохраняет записи в браузере без шифрования. Используйте вымышленные примеры. Сохранить?"))return;if(!Object.keys(draft.feel).length)return;let d=new Date();if(!persist([{...draft,id:+d,day:date(d),time:d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})},...entries]))return;selected=date(d);month=d;fresh();render(5)}
-function done(){return cloud+'<section class=glass>'+head('Запись сохранена')+'<p>Вы уделили немного времени себе. Этого достаточно.</p></section><div class=push></div>'+btn('Готово',go(0),'cta')+btn('Немного помочь себе',go(8),'glass')}
+function done(){return friend()+'<section class=glass>'+head('Запись сохранена')+'<p>Вы уделили немного времени себе. Этого достаточно.</p></section><div class=push></div>'+btn('Готово',go(0),'cta')+btn('Немного помочь себе',go(8),'glass')}
 function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);selected=date(month);render(6)}
 function removeEntry(id){if(confirm('Удалить запись?')&&persist(entries.filter(e=>e.id!==id)))render(6)}
 function card(e){return '<article class="glass entry"><small>'+esc(e.time)+'</small><h3>'+esc(Object.entries(e.feel).map(([w,v])=>w+(w==='Не знаю'?'':' '+v+'/10')).join(' · '))+'</h3>'+[...Object.entries(e.body),['Контекст',e.context],['Потребности',e.need]].filter(x=>x[1].length).map(([w,a])=>'<p>'+esc(w)+' — '+esc(a.join(', '))+'</p>').join('')+'<p>'+esc(e.note)+'</p>'+btn('Удалить','removeEntry('+Number(e.id)+')')+'</article>'}
@@ -156,7 +189,142 @@ function clearDiary(){if(confirm('Удалить все записи без во
 function motion(){still=!still;try{localStorage.setItem(key+'motion',still?'off':'on')}catch{}render(7)}
 function practices(){let a=['Вернуться в настоящее','Побыть с чувством','Поддержать себя'],b=['Найдите глазами три предмета. Заметьте их цвет и форму. Какие звуки слышны рядом?','Попробуйте сказать «Сейчас я замечаю…» и назвать чувство. Можно дать ему немного времени.','Какие слова вы сказали бы другу в такой ситуации? Попробуйте обратиться с ними к себе.']
 return head('Что сейчас поможет?')+a.map((w,i)=>btn(w,'practice='+i+';render(8)',practice===i?'on':'glass')).join('')+(practice<0?'':'<p class=glass>'+b[practice]+'</p>')+'<div class=push></div>'+btn('Завершить',go(0),'cta')}
-function render(n,keep=false){if(n!==1)ring=-1;if(n===6&&viewIndex!==6){month=new Date();selected=today()}viewIndex=n;document.body.className=([0,5].includes(n)?'home ':'')+(still?'still':'');if(n===1)document.body.classList.add('picking');weather(n>=1&&n<=4?draft.feel:entries.find(e=>e.day===today())?.feel||{});main.innerHTML=[home,wheel,bodyMap,context,needs,done,diary,about,practices][n]();if(!keep)window.scrollTo(0,0)}
+function render(n,keep=false){if(n!==1)ring=-1;if(n===6&&viewIndex!==6){month=new Date();selected=today()}viewIndex=n;document.body.className=([0,5].includes(n)?'home ':'')+(still?'still':'');if(n===1)document.body.classList.add('picking');weather(n>=1&&n<=4?draft.feel:entries.find(e=>e.day===today())?.feel||{});main.innerHTML=[home,wheel,bodyMap,context,needs,done,diary,about,practices,guide][n]();if(n===0)main.insertAdjacentHTML('beforeend',soundPanel());else main.insertAdjacentHTML('beforeend',btn('Выключить звук','setScene(0)','glass','id="quiet" '+(scene?'':'hidden')));if(!keep)window.scrollTo(0,0)}
+const messages=[
+ ['hello','Меня зовут Кими. Коснитесь меня!'],
+ ['peek','С моего берега видно, как меняется небо. А что видно с вашего?'],
+ ['warm','Иногда в один день помещаются и радость, и грусть.'],
+ ['rest','Можно просто посидеть у воды. Я побуду рядом.'],
+ ['peek','Какое слово лучше всего описывает ваш день?'],
+ ['warm','Даже у меня бывает туманно. Можно пока не знать, что чувствуешь.'],
+ ['rest','Плечи сейчас напряжены или отдыхают?'],
+ ['hello','Заметили сегодня что-нибудь приятное? Пусть даже совсем маленькое.'],
+ ['warm','Если бы ваш день был цветом, какой бы вы выбрали?'],
+ ['peek','Что сейчас хочется оставить на берегу, а что взять с собой?'],
+ ['rest','Можно молча смотреть на озеро. У меня это любимое занятие.'],
+ ['hello','Чего вам сейчас хочется больше — тишины или компании?']
+]
+let greeting=0
+function friend(){
+ return '<div class="friend" data-mood="'+messages[greeting][0]+'">'+cloud+'<div class="speech" aria-live="polite">'+messages[greeting][1]+'</div></div>'
+}
+function speak(el){
+ greeting=(greeting+1)%messages.length
+ const box=el.closest('.friend')
+ box.dataset.mood=messages[greeting][0]
+ box.querySelector('.speech').textContent=messages[greeting][1]
+}
+const audioNames=['Тишина','У озера','Тихий дождь','Ветер в кронах']
+let scene=0,ctx,volume=22,playing,seq=0
+function soundIcon(){
+ return '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="'+(scene?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 10l5 5m0-5l-5 5')+'"/></svg>'
+}
+function soundPanel(){
+ return '<dialog id="soundPanel" aria-label="Звуки природы"><h2>Звуки природы</h2><div class="chips">'+audioNames.map((s,i)=>btn(s,'setScene('+i+')',i===scene?'on':'','data-audio="'+i+'" aria-pressed="'+(i===scene)+'"')).join('')+'</div><label>Громкость<input type="range" min="1" max="100" value="'+volume+'" oninput="changeVolume(+this.value)"></label><p role="status" id="audioError"></p><form method="dialog"><button class="cta">Готово</button></form></dialog>'
+}
+function refreshSound(){
+ document.querySelectorAll('[data-audio]').forEach(el=>{
+ const active=+el.dataset.audio===scene
+ el.classList.toggle('on',active);el.setAttribute('aria-pressed',active)
+ })
+ const icon=$('#hear')
+ if(icon){icon.innerHTML=soundIcon();icon.setAttribute('aria-label','Звуки природы. '+audioNames[scene])}
+ const stop=$('#quiet');if(stop)stop.hidden=!scene
+}
+function changeVolume(v){
+ volume=v
+ if(playing)playing.gain.gain.setTargetAtTime(volume/100,ctx.currentTime,.08)
+}
+function stopAmbient(){
+ if(!playing)return
+ const {gain,sources}=playing,t=ctx.currentTime
+ playing=null
+ gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(0,t,.025)
+ for(const s of sources)s.stop(t+.16)
+ setTimeout(()=>gain.disconnect(),230)
+}
+async function setScene(i){
+ const token=++seq
+ stopAmbient();scene=0;refreshSound()
+ const error=$('#audioError');if(error)error.textContent=''
+ if(!i){if(ctx)setTimeout(()=>{if(token===seq)ctx.suspend().catch(()=>{})},250);return}
+ try{
+ ctx??=new (window.AudioContext||window.webkitAudioContext)()
+ await ctx.resume()
+ if(token!==seq)return
+ const gain=ctx.createGain(),sources=[]
+ gain.gain.value=0;gain.connect(ctx.destination)
+ playing={gain,sources}
+ // Independent filtered noise layers with slow, overlapping envelopes.
+ const noise=ctx.createBuffer(1,ctx.sampleRate*5,ctx.sampleRate),data=noise.getChannelData(0)
+ for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1
+ function layer(hz,level,rate,depth,speed){
+ const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),amp=ctx.createGain(),lfo=ctx.createOscillator(),amount=ctx.createGain()
+ source.buffer=noise;source.loop=true;source.playbackRate.value=speed
+ filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=.76
+ amp.gain.value=level;lfo.frequency.value=rate;amount.gain.value=level*depth
+ lfo.connect(amount);amount.connect(amp.gain);source.connect(filter);filter.connect(amp);amp.connect(gain)
+ sources.push(source,lfo);source.start(0,Math.random()*4);lfo.start()
+ }
+ if(i===1){layer(275,.64,.115,.65,.83);layer(820,.24,.183,.72,.96);layer(2150,.08,.29,.8,1.07)}
+ if(i===2){layer(635,.36,.043,.16,.9);layer(2650,.19,.081,.13,1);layer(5800,.073,.11,.12,1.17)}
+ if(i===3){layer(165,.68,.064,.49,.77);layer(440,.29,.094,.72,.91);layer(1350,.12,.041,.59,1.15)}
+ scene=i;gain.gain.setTargetAtTime(volume/100,ctx.currentTime,.24);refreshSound()
+ }catch{stopAmbient();scene=0;refreshSound();if(error)error.textContent='Не удалось включить звук. Проверьте разрешения браузера.'}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setScene(0)})
+window.addEventListener('pagehide',()=>setScene(0))
+function bodySummary(){
+ const pairs=Object.entries(draft.body)
+ if(!pairs.length)return ''
+ return '<section class="marks glass" aria-label="Выбранные ощущения">'+pairs.map(([area,values])=>'<div>'+btn(esc(area)+' — '+values.map(w=>esc(w.toLowerCase())).join(', '),"setZone('"+area+"')",zone===area?'marked':'')+btn('×',"delete draft.body['"+area+"'];render(2,true)",'','aria-label="Снять отметки, '+area+'"')+'</div>').join('')+'</section>'
+}
+const notes={
+Радость:['Приятное чувство, когда что-то радует или оказывается особенно дорогим.','Возможно, вам хочется разделить этот момент с кем-то.','Что хочется запомнить?'],
+Восторг:['Яркая радость, от которой захватывает дух.','Вас могло поразить что-то красивое или неожиданное.','Что особенно впечатлило?'],
+Удовольствие:['Приятное переживание в самом процессе.','Возможно, вам подходят этот темп, занятие или компания.','Какую деталь хочется повторить?'],
+Благодарность:['Тепло от того, что вы получили что-то ценное.','Вы могли заметить чью-то заботу или поддержку.','За что хочется сказать спасибо?'],
+Ликование:['Бурная радость по поводу долгожданного события.','Возможно, завершился важный этап.','Как хочется это отпраздновать?'],
+Злость:['Чувство протеста и готовности действовать.','Возможно, вам помешали, поступили несправедливо или задели вашу границу.','Что хотелось бы изменить?'],
+Досада:['Раздражение из-за помехи или упущенной возможности.','Что-то могло пойти совсем не по плану.','На что вы рассчитывали?'],
+Раздражение:['Ощущение, что терпение заканчивается.','Могли накопиться усталость, шум или мелкие неудобства.','Что сейчас можно упростить?'],
+Гнев:['Сильная злость с побуждением вмешаться.','Возможно, под угрозой оказалось что-то важное для вас.','Что вы хотите защитить?'],
+Ярость:['Очень сильная злость, при которой трудно остановиться.','Возможно, напряжение долго нарастало.','Как взять безопасную паузу перед действием?'],
+Страх:['Реакция на то, что кажется опасным.','Может возникнуть желание защититься, отойти или найти помощь.','Что поможет оценить ситуацию?'],
+Тревога:['Беспокойство о том, что может произойти.','Возможно, вам важны ясность и опора в неопределённой ситуации.','Что уже известно, а что вы предполагаете?'],
+Испуг:['Резкая реакция на неожиданность.','Тело могло отреагировать быстрее, чем вы поняли, что случилось.','Что изменилось вокруг?'],
+Беспокойство:['Волнение, из-за которого мысли возвращаются к одной теме.','Возможно, есть нерешённый вопрос.','Какой небольшой шаг доступен сейчас?'],
+Ужас:['Очень сильный страх, иногда с ощущением оцепенения.','На первом плане может оказаться потребность в безопасности.','Где и с кем вы чувствуете себя безопаснее?'],
+Грусть:['Чувство, которое бывает при расставании, потере или несбывшихся ожиданиях.','Возможно, вам нужно время пережить перемены.','Чего сейчас особенно не хватает?'],
+Печаль:['Болезненное чувство, когда что-то дорогое осталось в прошлом или стало недоступно.','Вам может хотеться тишины или сочувствия.','С кем можно этим поделиться?'],
+Обида:['Боль от того, как с вами поступили. Иногда к ней примешивается злость.','Возможно, вы ждали внимания, уважения или взаимности.','Какого отношения вы ожидали?'],
+Тоска:['Тягостное чувство отсутствия чего-то близкого.','Возможно, хочется вернуть ощущение связи с кем-то или чем-то.','По чему вы скучаете?'],
+Уныние:['Состояние, когда трудно верить в хороший исход.','Возможно, вы устали от долгих усилий без видимого результата.','Какая поддержка пригодилась бы сегодня?'],
+Покой:['Состояние, когда можно перестать торопиться и оставаться в настоящем.','Возможно, обстановка или ритм дня вам подходят.','Что помогает вам успокоиться?'],
+Облегчение:['Спад напряжения, когда трудность отступает.','Возможно, вы получили ответ или вышли из тяжёлой ситуации.','Что стало легче?'],
+Умиротворение:['Тихое ощущение внутреннего согласия.','Возможно, сейчас есть место чему-то важному.','Что хочется сохранить в этом моменте?'],
+Расслабленность:['Состояние, когда напряжение в теле или мыслях ослабевает.','Возможно, появилась возможность отдохнуть.','Как вы замечаете эту перемену?'],
+Безмятежность:['Спокойствие, при котором заботы ненадолго отходят на второй план.','Возможно, вы можете позволить себе передышку.','Какие условия этому помогли?'],
+Интерес:['Желание направить внимание на что-то и узнать больше.','Возможно, вы нашли новую возможность или важную для себя тему.','Что хочется исследовать?'],
+Любопытство:['Желание разобраться в неизвестном.','Что-то могло удивить вас или вызвать вопрос.','Что хочется спросить?'],
+Вдохновение:['Подъём, при котором хочется что-то создать или попробовать.','Идея могла совпасть с тем, что для вас ценно.','С чего хочется начать?'],
+Увлечённость:['Погружённость в занятие, которое захватывает внимание.','Вам может нравиться процесс, его сложность или свобода выбора.','Что именно вас увлекает?'],
+Азарт:['Оживление при неопределённом исходе.','Возможно, вас привлекает вызов или возможность проверить себя.','Где вы хотели бы остановиться?'],
+Стыд:['Болезненное чувство, при котором хочется спрятаться от оценки.','Возможно, особенно важно ощущать принятие.','Что бы вы сказали другу в такой ситуации?'],
+Вина:['Переживание, что вы сделали или упустили что-то важное.','Возможно, поступок разошёлся с вашими ценностями. Само чувство ещё не доказывает ответственность.','Что действительно зависело от вас?'],
+Нежность:['Тёплое чувство, желание бережно отнестись к кому-то.','Возможно, вам дорога эта близость.','Как хочется проявить заботу?'],
+Зависть:['Болезненное сравнение себя с тем, у кого есть что-то желанное.','Это может помочь заметить своё желание.','Чего вы хотели бы для себя?'],
+Одиночество:['Чувство, что желаемой связи с другими не хватает.','Может хотеться более близкого или искреннего контакта.','С кем хочется почувствовать связь?'],
+Надежда:['Ощущение, что желаемое ещё возможно.','Возможно, вы видите путь вперёд, даже если исход неясен.','На что вы можете опереться?'],
+Растерянность:['Ощущение, что трудно сориентироваться и выбрать действие.','Возможно, произошло что-то неожиданное или информации слишком много.','Что хотелось бы прояснить первым?'],
+Смущение:['Неловкость, когда вы оказываетесь в центре внимания.','Возможно, вы не уверены, как вас воспринимают.','Что помогло бы почувствовать себя свободнее?']
+}
+let topic='Тревога'
+function guide(){
+ const [meaning,hint,ask]=notes[topic]
+ return head('Об эмоциях')+'<label class="picker">Выберите чувство<select onchange="topic=this.value;render(9,true)">'+Object.keys(notes).sort((a,b)=>a.localeCompare(b,'ru')).map(w=>'<option '+(w===topic?'selected':'')+'>'+w+'</option>').join('')+'</select></label><article class="glass guide"><h2>'+topic+'</h2><p>'+meaning+'</p><b>О чём может говорить</b><p>'+hint+'</p><div>'+ask+'</div></article><small>Это возможные объяснения. Вы сами решаете, что подходит вашей ситуации.</small><details><summary>Источники</summary><a href="https://dictionary.apa.org/emotion" target="_blank" rel="noopener noreferrer">Словарь психологии APA</a> · <a href="https://mft.nhs.uk/camhs/advice/emotional-regulation/" target="_blank" rel="noopener noreferrer">Материалы NHS</a></details><div class=push></div>'+nav()
+}
+
 render(0)
 
 window.addEventListener("DOMContentLoaded",()=>{const app=window.Telegram?.WebApp;if(app?.initData){app.ready();app.expand()}})
