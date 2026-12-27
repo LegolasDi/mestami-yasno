@@ -1,8 +1,8 @@
 <!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Местами ясно</title>
-<script src="https://telegram.org/js/telegram-web-app.js?65"></script><style>
-*{box-sizing:border-box}body{margin:0;color:#172d40;background:#d5e5ed;font:16px/1.4 system-ui,sans-serif;--pine:#194f49;--glass:#fffdf3b8}button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;padding:9px 13px;border-radius:25px;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.45}#lake,#tint,#rain,#shine,#veil{position:fixed;inset:0;pointer-events:none;transition:opacity 1s,background-color 1s}#lake{background:linear-gradient(#aad1ef,#ffe2cb 51%,#8caebf 62%,#54819a);background-image:url(lake.png),linear-gradient(#c2dcf4,#ffe2cb 51%,#8caebf 62%,#54819a);background-size:cover;background-position:center}#shine{top:64%;height:26%;background:repeating-linear-gradient(178deg,transparent 0 9px,#fff6cd55 10px,transparent 12px 24px);mask-image:radial-gradient(ellipse,black,transparent 70%);animation:wave 6s ease-in-out infinite alternate}#rain{background-image:repeating-linear-gradient(106deg,transparent 0 26px,#fff9 27px,transparent 28px 61px);mask-image:repeating-linear-gradient(0deg,#0007,transparent 14px,transparent 93px);animation:fall .9s linear infinite;opacity:0}#veil{background:#edf3f4ac;backdrop-filter:blur(4px)}.home #veil{opacity:0}
+<link rel="preload" as="image" href="lake-light.jpg"><link rel="preload" as="image" href="kumi-light.png"><script defer src="https://telegram.org/js/telegram-web-app.js?65"></script><style>
+*{box-sizing:border-box}body{margin:0;color:#172d40;background:#d5e5ed;font:16px/1.4 system-ui,sans-serif;--pine:#194f49;--glass:#fffdf3b8}button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;padding:9px 13px;border-radius:25px;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.45}#lake,#tint,#rain,#shine,#veil{position:fixed;inset:0;pointer-events:none;transition:opacity 1s,background-color 1s}#lake{background:linear-gradient(#aad1ef,#ffe2cb 51%,#8caebf 62%,#54819a);background-image:url(lake-light.jpg),linear-gradient(#c2dcf4,#ffe2cb 51%,#8caebf 62%,#54819a);background-size:cover;background-position:center}#shine{top:64%;height:26%;background:repeating-linear-gradient(178deg,transparent 0 9px,#fff6cd55 10px,transparent 12px 24px);mask-image:radial-gradient(ellipse,black,transparent 70%);animation:wave 6s ease-in-out infinite alternate}#rain{background-image:repeating-linear-gradient(106deg,transparent 0 26px,#fff9 27px,transparent 28px 61px);mask-image:repeating-linear-gradient(0deg,#0007,transparent 14px,transparent 93px);animation:fall .9s linear infinite;opacity:0}#veil{background:#edf3f4ac;backdrop-filter:blur(4px)}.home #veil{opacity:0}
 @keyframes wave{to{transform:translateY(10px) scaleX(1.18);opacity:.35}}@keyframes fall{to{mask-position:0 93px}}@keyframes float{to{transform:translate(7px,-12px) rotate(3deg)}}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-main{position:relative;margin:auto;max-width:500px;padding:max(14px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:14px;text-align:center}h1,h2,h3,p{margin:0}h1,h2,h3{font:600 29px/1.14 Georgia,serif;text-wrap:balance}h2{font-size:24px}h3{font-size:21px}.home h1{font-size:clamp(30px,4.2vh,40px);margin-top:5vh;text-shadow:0 1px 7px white}.row,nav{display:flex;align-items:center;gap:6px;justify-content:space-between}.row>*{min-width:0}.glass,nav,.chips button,textarea{background:var(--glass);border:1px solid #fffffff2;backdrop-filter:blur(17px);box-shadow:0 4px 22px #233a5410}.glass,nav,textarea{border-radius:23px;padding:14px}.cta,.chips .on,.on{background:var(--pine);color:white;border:1px solid #fff9}.cta{width:100%;padding:15px;font-weight:600;font-size:17px;border-radius:32px}.push{margin-top:auto}.home .cta{width:88%;align-self:center;margin-bottom:5vh}nav{padding:6px;--glass:#fffcf0db}nav button{flex:1;font-size:13px;padding:6px}nav svg{display:block;margin:auto auto 3px}.active{color:var(--pine);font-weight:bold;background:#cde1db99;border-radius:17px}.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.chips button{font-size:15px}.kumi{align-self:center;width:174px;animation:float 4s ease-in-out infinite alternate;filter:drop-shadow(0 10px 10px #60738533)}.eye{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}.kumi svg{display:block}.wheel{width:min(100%,39vh,365px);align-self:center}.wheel path{cursor:pointer}.slider{display:flex;align-items:center;gap:9px;margin:5px 0;padding:6px 10px}.slider input{min-width:50px;flex:1;accent-color:var(--pine);height:36px}.slider button{padding:4px}.body{height:34vh;max-height:360px;width:100%}.body [data-zone]{cursor:pointer;pointer-events:all}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:13px}.grid button{padding:2px;border-radius:10px;min-height:52px}.grid i{display:block;height:27px;border-radius:7px;background:url(lake.png) center 63%/cover}.entry{text-align:left;overflow-wrap:anywhere;line-height:1.6}.entry p{margin:7px 0}small{font-size:13px}textarea{resize:vertical;width:100%}.plain{color:#234d53;font-weight:600}.still *{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media print{#lake,#rain,#shine,#veil,#tint,button,nav{display:none!important}.entry{break-inside:avoid}main{display:block}}
+main{position:relative;margin:auto;max-width:500px;padding:max(14px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:14px;text-align:center}h1,h2,h3,p{margin:0}h1,h2,h3{font:600 29px/1.14 Georgia,serif;text-wrap:balance}h2{font-size:24px}h3{font-size:21px}.home h1{font-size:clamp(30px,4.2vh,40px);margin-top:5vh;text-shadow:0 1px 7px white}.row,nav{display:flex;align-items:center;gap:6px;justify-content:space-between}.row>*{min-width:0}.glass,nav,.chips button,textarea{background:var(--glass);border:1px solid #fffffff2;backdrop-filter:blur(17px);box-shadow:0 4px 22px #233a5410}.glass,nav,textarea{border-radius:23px;padding:14px}.cta,.chips .on,.on{background:var(--pine);color:white;border:1px solid #fff9}.cta{width:100%;padding:15px;font-weight:600;font-size:17px;border-radius:32px}.push{margin-top:auto}.home .cta{width:88%;align-self:center;margin-bottom:5vh}nav{padding:6px;--glass:#fffcf0db}nav button{flex:1;font-size:13px;padding:6px}nav svg{display:block;margin:auto auto 3px}.active{color:var(--pine);font-weight:bold;background:#cde1db99;border-radius:17px}.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.chips button{font-size:15px}.kumi{align-self:center;width:174px;animation:float 4s ease-in-out infinite alternate;filter:drop-shadow(0 10px 10px #60738533)}.eye{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}.kumi svg{display:block}.wheel{width:min(100%,39vh,365px);align-self:center}.wheel path{cursor:pointer}.slider{display:flex;align-items:center;gap:9px;margin:5px 0;padding:6px 10px}.slider input{min-width:50px;flex:1;accent-color:var(--pine);height:36px}.slider button{padding:4px}.body{height:34vh;max-height:360px;width:100%}.body [data-zone]{cursor:pointer;pointer-events:all}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:13px}.grid button{padding:2px;border-radius:10px;min-height:52px}.grid i{display:block;height:27px;border-radius:7px;background:url(lake-light.jpg) center 63%/cover}.entry{text-align:left;overflow-wrap:anywhere;line-height:1.6}.entry p{margin:7px 0}small{font-size:13px}textarea{resize:vertical;width:100%}.plain{color:#234d53;font-weight:600}.still *{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media print{#lake,#rain,#shine,#veil,#tint,button,nav{display:none!important}.entry{break-inside:avoid}main{display:block}}
 @media(min-aspect-ratio:4/5){#lake{background-size:auto 100%;background-repeat:no-repeat;background-color:#c9dbe6}body{max-width:520px;margin:auto}#lake,#tint,#shine,#veil,#rain{max-width:520px;margin:auto}#lake{background-size:cover}}.home .kumi{margin-top:2vh}.home h1{font-weight:500}.home .row{padding-top:4px}#mist{position:fixed;top:53%;width:100%;height:13%;pointer-events:none;background:radial-gradient(ellipse at 25% 55%,#ffffff8c,transparent 45%),radial-gradient(ellipse at 80% 45%,#ffffff70,transparent 40%);animation:drift 18s infinite alternate ease-in-out}@keyframes drift{to{transform:translateX(-12%);opacity:.5}}body{overflow-x:hidden}
 .kumi{position:relative;width:clamp(160px,46vw,204px);aspect-ratio:1.5;padding:0;filter:drop-shadow(0 9px 10px #40527824)}
 .puff,.puff img,.look{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -27,6 +27,26 @@ main{position:relative;margin:auto;max-width:500px;padding:max(14px,env(safe-are
 dialog{width:min(92%,410px);border:0;border-radius:25px;background:#f4f7f6;color:inherit;padding:19px;max-height:80dvh}
 dialog::backdrop{background:#18344055;backdrop-filter:blur(4px)}
 dialog .chips{margin:15px 0}
+
+.kumi,.kumi *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.kumi{appearance:none;-webkit-appearance:none;border:0;background:transparent;box-shadow:none;border-radius:50%;isolation:isolate}
+.kumi *{pointer-events:none}
+.kumi:active,.kumi:focus:not(:focus-visible){outline:none;background:transparent;transform:none}
+.kumi:focus-visible{outline:2px solid #28555c;outline-offset:5px}
+.wheel{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.wheel text{pointer-events:none}
+.wheel g:focus-visible path{stroke:#205952;stroke-width:3px}
+.shades{animation:reveal .23s ease-out}
+@keyframes reveal{from{opacity:.45;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.picking .focus{display:flex;align-items:center;gap:7px;padding:6px 9px}
+.focus .meter{flex:1;min-width:85px;gap:7px}
+.focus .meter input{width:100%;height:42px}
+.focus button{padding:5px 7px}
+.focus .word{max-width:44%;font-weight:600;overflow-wrap:anywhere}
+.focus .erase{font-size:22px;min-width:36px;margin-left:auto}
+@media(max-width:375px){.focus{font-size:14px}.picking .focus{gap:2px}.meter output{min-width:39px}}
+@media(max-height:735px){.picking main{gap:5px}.picking .wheel{width:min(94%,34dvh)}}
+#rain{animation-play-state:paused}body:not(.home) #mist,body:not(.home) #shine{animation-play-state:paused}
 </style><div id=lake></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),key='mestami-yasno.v1',split=s=>s.split('|'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),date=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),today=()=>date(new Date)
@@ -34,10 +54,11 @@ let entries=[],available=true,still=false
 try{entries=JSON.parse(localStorage.getItem(key)||'[]');still=localStorage.getItem(key+'motion')==='off'}catch{available=false}
 let viewIndex=0,draft,zone,selected=today(),month=new Date(),practice=-1,detail='',message=''
 const groups=split('Радость|Злость|Страх|Грусть|Покой|Интерес'),colors=split('#fce6a4|#f8bea4|#efbfd0|#cdc7ec|#b6d9ee|#c8e5cd'),words=['Восторг|Удовольствие|Благодарность','Досада|Раздражение|Гнев','Тревога|Испуг|Беспокойство','Печаль|Обида|Тоска','Облегчение|Умиротворение|Расслабленность','Любопытство|Вдохновение|Увлечённость','Зависть|Восторг|Одиночество|Надежда|Растерянность|Смущение'].map(split)
-function fresh(){draft={feel:{},body:{},context:[],need:[],note:''};zone='Плечи';detail='';practice=-1}
+let ring=-1
+function fresh(){ring=-1;draft={feel:{},body:{},context:[],need:[],note:''};zone='Плечи';detail='';practice=-1}
 fresh()
 function weather(f){let a=groups.map((g,i)=>Math.max(...[g,...words[i]].map(w=>f[w]||0))),[joy,anger,fear,sad,calm,interest]=a
-$('#rain').style.opacity=sad/12;$('#tint').style.background='rgba('+(joy+interest>fear+sad?'255,190,90':anger>fear+sad?'208,101,75':'50,78,125')+','+Math.max(...a)/28+')'
+$('#rain').style.animationPlayState=sad?'running':'paused';$('#rain').style.opacity=sad/12;$('#tint').style.background='rgba('+(joy+interest>fear+sad?'255,190,90':anger>fear+sad?'208,101,75':'50,78,125')+','+Math.max(...a)/28+')'
 $('#shine').style.animationDuration=(8-(anger+fear)/4)+'s';$('#shine').style.opacity=calm/12+.25}
 const btn=(label,act,cls='',extra='')=>'<button type=button class="'+cls+'" onclick="'+act+'" '+extra+'>'+label+'</button>',go=n=>'render('+n+')',back=n=>'<div class=row>'+btn('‹ Назад',go(n))+btn('Закрыть','closeDraft()')+'</div>',head=t=>'<h1>'+t+'</h1>'
 function closeDraft(){if(!Object.keys(draft.feel).length||confirm('Закрыть без сохранения?')){fresh();render(0)}}
@@ -48,8 +69,10 @@ function greet(el){
  clearTimeout(el.timer)
  el.timer=setTimeout(()=>el.classList.remove('happy'),830)
 }
-const cloud='<button class="kumi" aria-label="Поприветствовать Куми" onclick="greet(this)"><span class="puff"><img src="kumi.png" alt="" fetchpriority="high"><span class="look"><i></i><i></i></span></span></button>'
+const cloud='<button class="kumi" aria-label="Поприветствовать Куми" onclick="greet(this)"><span class="puff"><img src="kumi-light.png" draggable="false" alt="" fetchpriority="high"><span class="look"><i></i><i></i></span></span></button>'
 function home(){return '<div class=row><span style="width:44px"></span><h2>Местами ясно</h2>'+btn('⚙',go(7),'','aria-label="Настройки"')+'</div>'+head('Какая у вас сейчас погода внутри?')+cloud+'<div class=push></div>'+btn('Отметить состояние','fresh();render(1)','cta')+nav()}
+const fourth=split('Ликование|Ярость|Ужас|Уныние|Безмятежность|Азарт')
+groups.forEach((_,i)=>words[i].push(fourth[i]))
 const extras=['Стыд','Вина','Нежность',...words[6].filter(x=>x!=='Восторг')]
 function family(w){return groups.findIndex((g,i)=>g===w||words[i].includes(w))}
 function focusWord(w){
@@ -59,30 +82,52 @@ function focusWord(w){
  detail=w;render(1,true)
 }
 function pickSector(i){
+ ring=i
  focusWord(Object.keys(draft.feel).find(w=>family(w)===i)||groups[i])
 }
+function showAll(){ring=-1;render(1,true)}
 function refine(w){
  const f=draft.feel
- if(w===detail)return
- f[w]=f[detail];delete f[detail];detail=w;render(1,true)
+ if(w!==detail){f[w]=f[detail];delete f[detail];detail=w}
+ showAll()
 }
-function forgetWord(){delete draft.feel[detail];detail=Object.keys(draft.feel).pop()||'';render(1,true)}
+function forgetWord(){delete draft.feel[detail];detail=Object.keys(draft.feel).pop()||'';showAll()}
+function shadeWheel(i){
+ const group=groups[i],tone=colors[i]
+ let s='<svg class="wheel shades" viewBox="-156 -156 312 312" aria-label="Оттенки чувства">'
+ function button(w,x,y,shape){
+  const action="refine('"+w+"')"
+  const width=Math.min(x?83:119,w.length*8.6)
+  return '<g role="button" tabindex="0" aria-label="'+w+'" aria-pressed="'+(detail===w)+'" onclick="'+action+'" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();'+action+'}">'+shape+'<text x="'+x+'" y="'+(y+5)+'" font-size="15.5" text-anchor="middle" fill="#183347" font-family="Georgia" '+(w.length>(x?8:11)?'textLength="'+width+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+w+'</text></g>'
+ }
+ const sorted=[...words[i]].sort((a,b)=>b.length-a.length)
+ ;[sorted[0],sorted[2],sorted[1],sorted[3]].forEach((w,j)=>{
+  const x=[0,96,0,-96][j],y=[-100,0,100,0][j]
+  s+=button(w,x,y,'<path transform="rotate('+j*90+')" d="M0 0L-106.06 -106.06A150 150 0 0 1 106.06 -106.06Z" fill="'+tone+'" stroke="white" stroke-width="2"/><path transform="rotate('+j*90+')" d="M0 0L-106.06 -106.06A150 150 0 0 1 106.06 -106.06Z" fill="white" opacity="'+(.08+j*.14)+'"/>'+(detail===w?'<path transform="rotate('+j*90+')" d="M-100 -106A146 146 0 0 1 100 -106" stroke="#205952" stroke-width="5" fill="none"/>':''))
+ })
+ return s+button(group,0,0,'<circle r="42" fill="#fffdf8" stroke="'+(detail===group?'#205952':'white')+'" stroke-width="2"/>')+'</svg>'
+}
 function wheel(){
  const f=draft.feel,rows=Object.keys(f),unknown=detail==='Не знаю'
- let s=back(0)+head('Что вы чувствуете?')+'<svg class="wheel" aria-label="Колесо эмоций" viewBox="-156 -156 312 312">'
+ let s=(ring<0?back(0):'<div class=row>'+btn('‹ Все чувства','showAll()')+btn('Закрыть','closeDraft()')+'</div>')+head(ring<0?'Что вы чувствуете?':'Какое слово ближе?')
+ if(ring>=0)s+=shadeWheel(ring)
+ else{
+ s+='<svg class="wheel" aria-label="Колесо эмоций" viewBox="-156 -156 312 312">'
  groups.forEach((w,i)=>{
  const t=(-60+i*60)*Math.PI/180,chosen=rows.some(x=>family(x)===i)
  s+='<g tabindex="0" role="button" aria-pressed="'+chosen+'" aria-label="'+w+'" onclick="pickSector('+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();pickSector('+i+')}"><path transform="rotate('+60*i+')" d="M0 0V-150A150 150 0 0 1 129.904 -75Z" fill="'+colors[i]+'" stroke="white" stroke-width="1.6"/>'+(chosen?'<path transform="rotate('+60*i+')" d="M4 -146A146 146 0 0 1 124.4 -76.5" stroke="#205952" stroke-linecap="round" stroke-width="5" fill="none"/>':'')+'<text text-anchor="middle" fill="#182f41" font-family="Georgia" font-size="17" x="'+100*Math.cos(t)+'" y="'+(100*Math.sin(t)+5)+'">'+w+'</text></g>'
  })
  s+='<g role="button" tabindex="0" aria-label="Другие чувства" onclick="document.getElementById(\'more\').showModal()" onkeydown="if(event.key===\'Enter\')document.getElementById(\'more\').showModal()"><circle r="24" fill="white"/><text y="7" text-anchor="middle" font-size="25">+</text></g></svg>'
+ }
  if(!rows.length)s+='<p>Выберите одно или несколько чувств.</p>'+btn('Пока не знаю',"focusWord('Не знаю')",'plain')
  else{
- if(rows.length>1)s+='<div class="tabs">'+rows.map(w=>btn(w,"focusWord('"+w+"')",w===detail?'on':'glass')).join('')+'</div>'
+ if(rows.length>1&&ring<0)s+='<div class="tabs">'+rows.map(w=>btn(w,"focusWord('"+w+"')",w===detail?'on':'glass')).join('')+'</div>'
  const i=family(detail)
- const title=i<0?'<b>'+(unknown?'Пока не знаю':detail)+'</b>':'<select aria-label="Уточнить чувство" onchange="refine(this.value)">'+[groups[i],...words[i]].map(w=>'<option '+(w===detail?'selected':'')+'>'+w+'</option>').join('')+'</select>'
- s+='<div class="focus glass"><div class="row">'+title+btn('×','forgetWord()','','aria-label="Убрать чувство"')+'</div>'
+ const title=i<0?'<b>'+(unknown?'Пока не знаю':detail)+'</b>':btn(detail+(ring<0?' ›':''),ring<0?'pickSector('+i+')':'showAll()','word')
+ s+='<div class="focus glass">'+title
  if(!unknown)s+='<div class="meter"><input type="range" min="1" max="10" aria-label="Интенсивность" value="'+f[detail]+'" oninput="draft.feel[detail]=+this.value;this.nextElementSibling.value=this.value+\'/10\';weather(draft.feel)"><output>'+f[detail]+'/10</output></div>'
- s+='</div>'
+ s+=btn('×','forgetWord()','erase','aria-label="Убрать чувство"')+'</div>'
+ if(ring>=0)s+=btn('＋ Добавить другое чувство','showAll()','plain')
  }
  s+='<div class="push">'+btn('Далее',go(2),'cta',rows.length?'':'disabled')+(rows.length?btn('Сохранить сейчас','save()','plain'):'')+'</div>'
  return s+'<dialog id="more" aria-label="Другие чувства"><h2>Другие чувства</h2><div class="chips">'+extras.map(w=>btn(w,"focusWord('"+w+"')",w in f?'on':'')).join('')+'</div><form method="dialog"><button>Закрыть</button></form></dialog>'
@@ -111,8 +156,8 @@ function clearDiary(){if(confirm('Удалить все записи без во
 function motion(){still=!still;try{localStorage.setItem(key+'motion',still?'off':'on')}catch{}render(7)}
 function practices(){let a=['Вернуться в настоящее','Побыть с чувством','Поддержать себя'],b=['Найдите глазами три предмета. Заметьте их цвет и форму. Какие звуки слышны рядом?','Попробуйте сказать «Сейчас я замечаю…» и назвать чувство. Можно дать ему немного времени.','Какие слова вы сказали бы другу в такой ситуации? Попробуйте обратиться с ними к себе.']
 return head('Что сейчас поможет?')+a.map((w,i)=>btn(w,'practice='+i+';render(8)',practice===i?'on':'glass')).join('')+(practice<0?'':'<p class=glass>'+b[practice]+'</p>')+'<div class=push></div>'+btn('Завершить',go(0),'cta')}
-function render(n,keep=false){if(n===6&&viewIndex!==6){month=new Date();selected=today()}viewIndex=n;document.body.className=([0,5].includes(n)?'home ':'')+(still?'still':'');if(n===1)document.body.classList.add('picking');weather(n>=1&&n<=4?draft.feel:entries.find(e=>e.day===today())?.feel||{});main.innerHTML=[home,wheel,bodyMap,context,needs,done,diary,about,practices][n]();if(!keep)window.scrollTo(0,0)}
+function render(n,keep=false){if(n!==1)ring=-1;if(n===6&&viewIndex!==6){month=new Date();selected=today()}viewIndex=n;document.body.className=([0,5].includes(n)?'home ':'')+(still?'still':'');if(n===1)document.body.classList.add('picking');weather(n>=1&&n<=4?draft.feel:entries.find(e=>e.day===today())?.feel||{});main.innerHTML=[home,wheel,bodyMap,context,needs,done,diary,about,practices][n]();if(!keep)window.scrollTo(0,0)}
 render(0)
-const tg=window.Telegram?.WebApp
-if(tg?.initData){tg.ready();tg.expand()}
+
+window.addEventListener("DOMContentLoaded",()=>{const app=window.Telegram?.WebApp;if(app?.initData){app.ready();app.expand()}})
 </script></html>
