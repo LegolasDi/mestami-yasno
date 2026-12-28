@@ -111,7 +111,59 @@ nav button{font-weight:530}nav button.active{font-weight:710}
 .library #veil{background:#eff3f5dc;backdrop-filter:none}
 body:has(#meaning[open]){overflow:hidden}
 @media(max-width:355px){#gallery{gap:8px}.picCard span{font-size:min(15px,var(--label))}}
-.pdfSheet{max-height:86dvh;overscroll-behavior:contain;text-align:center}.pdfSheet p{margin:12px 0}.pdfSheet section{display:grid;gap:12px}.pdfSheet a{display:block;text-decoration:none;color:#174e48;padding:12px}.pdfSheet a.cta{color:white}.pdfSheet img{display:block;width:100%;height:auto;box-shadow:0 2px 12px #1e364823;-webkit-touch-callout:default;user-select:auto}.pdfSheet .row{position:sticky;top:0;background:#f4f7f6;z-index:1}@media print{.pdfSheet,.grid,#mist{display:none!important}}</style><div id=lake></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main><footer>Создано ведущим клиническим психологом Калмыковым Дмитрием Алексеевичем</footer>
+.pdfSheet{max-height:86dvh;overscroll-behavior:contain;text-align:center}.pdfSheet p{margin:12px 0}.pdfSheet section{display:grid;gap:12px}.pdfSheet a{display:block;text-decoration:none;color:#174e48;padding:12px}.pdfSheet a.cta{color:white}.pdfSheet img{display:block;width:100%;height:auto;box-shadow:0 2px 12px #1e364823;-webkit-touch-callout:default;user-select:auto}.pdfSheet .row{position:sticky;top:0;background:#f4f7f6;z-index:1}@media print{.pdfSheet,.grid,#mist{display:none!important}}
+#light,#skyArt{position:fixed;inset:0;margin:auto;max-width:520px;overflow:hidden;pointer-events:none}
+#light{transition:background-color 1s}
+#lake{transition:filter 1.3s}
+body[data-season="0"] #lake{filter:saturate(.55) brightness(1.09)}
+body[data-season="1"] #lake{filter:saturate(1.14) brightness(1.05)}
+body[data-season="2"] #lake{filter:saturate(1.37)}
+body[data-season="3"] #lake{filter:sepia(.34) saturate(1.55)}
+body[data-season="0"] #lake:before{display:block;z-index:1;background:linear-gradient(transparent 48%,#e4f2ff70 64%,#e5f6ff26 70%,#f1f8ff99);backdrop-filter:none;-webkit-backdrop-filter:none}
+[data-phase="0"] #light{background:linear-gradient(#ffd2ba26,#fff2c83b 51%,transparent)}
+[data-phase="1"] #light{background:linear-gradient(#68b9ee88,#c0e9ff77 45%,#d0f0ff88 51%,transparent 64%)}
+[data-phase="2"] #light{background:linear-gradient(#6d668c99,#ffb6a05e 34%,#ff995454 50%,#81405555 76%,#3b294779)}
+[data-phase="3"] #light{background:linear-gradient(#0c1c41fc,#243661ed 39%,#493f70c9 51%,#071f42b5 67%,#0b1c39ce)}
+.home[data-phase="3"] h1,.home[data-phase="3"] .row{color:#fffaf1;text-shadow:0 1px 6px #16244477}
+.home[data-phase="3"] #mist{opacity:.12;animation:none}
+.home[data-phase="3"] .kumi{filter:drop-shadow(0px 0px 16px #fbeaff5c) brightness(.95)}
+#skyArt i{position:absolute;top:var(--offset);background:#fff;width:var(--size);height:var(--size);border-radius:50%;opacity:.78;animation:drizzle linear infinite}
+[data-season="1"] #skyArt i,[data-season="3"] #skyArt i{border-radius:80% 0;height:calc(var(--size)*.64);background:#ffd6de}
+[data-season="3"] #skyArt i{background:#e98d34}
+[data-season="2"] #skyArt i{top:calc(65% + var(--offset)*.26);background:#ffefa8;box-shadow:0 0 6px 2px #fff3b4;animation-name:glimmer}
+@keyframes drizzle{0%{top:-4%;transform:translateX(-12px) rotate(0)}50%{transform:translateX(18px) rotate(189deg)}100%{top:104%;transform:translateX(-6px) rotate(371deg)}}
+@keyframes glimmer{0%,100%{opacity:.12}50%{opacity:.89;transform:translate(11px,-24px)}}
+body:not(.home) #skyArt{display:none}
+.skyChoices{display:grid;gap:10px}
+.skyChoices label{display:flex;align-items:center;justify-content:space-between}
+.skyChoices select,.weatherPanel select{max-width:58%;color:var(--pine);font:inherit;font-size:15px;padding:10px;border:1px solid #bdcfcb;background:#ffffffc9;border-radius:13px}
+@media print{#skyArt,#light,.weatherPanel,.dayModes{display:none!important}}
+
+.dayModes{padding:4px;display:flex;border-radius:30px}
+.dayModes button{flex:1;font-weight:600}
+.weatherPanel{padding:11px;background:#f9fcfbe6}
+.weatherPanel>.row:first-child button{font-size:27px;line-height:1}
+.weatherPanel>.row{padding:0 6px}
+.daySummary{display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 4px 14px}
+.daySummary div:nth-child(2){display:grid;text-align:left}
+.daySummary b{font:540 40px/1.15 Lora,Georgia,serif}
+.daySummary span{font-size:14px}
+.daySummary svg{width:61px}
+.thermo{position:relative;width:12px;height:53px;border:2px solid #688695;border-radius:10px;margin:0 4px 6px;background:linear-gradient(#ffe1b0,#fff,#b2d6ff)}
+.thermo:before{content:"";position:absolute;bottom:-8px;border:2px solid #688695;background:#457988;width:16px;height:16px;border-radius:50%;left:-6px}
+.thermo i{position:absolute;left:2px;bottom:3px;width:4px;background:#457988;border-radius:4px}
+.weekPlot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;margin:12px 0 5px;isolation:isolate}
+.weekPlot>svg{position:absolute;top:96px;left:0;width:100%;z-index:-1}
+.weekPlot button{padding:7px 0 calc(100% * 134 / 46);display:flex;align-items:center;flex-direction:column;font-size:13px;border-radius:17px;gap:1px}
+.weekPlot button svg{width:31px;height:31px;margin-top:3px}
+.weekPlot .currentDay{background:#4d988a20;box-shadow:inset 0 0 0 1px #48877869}
+.weekPlot button b{font-size:17px}
+.weatherPanel details{text-align:left;font-size:14px;line-height:1.55}
+.weatherPanel details p{margin:8px}
+.weatherPanel summary{padding:10px 6px;color:var(--pine);font-weight:650;text-align:center}
+.grid button svg{display:block;margin:auto;width:25px;height:25px}
+.grid button.on svg{background:#fffdf6;border-radius:10px}
+</style><div id=lake></div><div id=light></div><div id=skyArt aria-hidden=true></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main><footer>Создано ведущим клиническим психологом Калмыковым Дмитрием Алексеевичем</footer>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),key='mestami-yasno.v1',split=s=>s.split('|'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),date=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),today=()=>date(new Date)
 let entries=[],available=true,still=false
@@ -122,7 +174,7 @@ let ring=-1
 function fresh(){ring=-1;draft={feel:{},body:{},context:[],need:[],note:''};zone='Плечи';detail='';practice=-1}
 fresh()
 function weather(f){let a=groups.map((g,i)=>Math.max(...[g,...words[i]].map(w=>f[w]||0))),[joy,anger,fear,sad,calm,interest]=a
-$('#rain').style.animationPlayState=sad?'running':'paused';$('#rain').style.opacity=sad/12;$('#tint').style.background='rgba('+(joy+interest>fear+sad?'255,190,90':anger>fear+sad?'208,101,75':'50,78,125')+','+Math.max(...a)/28+')'
+const rainLevel=Math.max(sad,fear);$('#rain').style.animationPlayState=rainLevel?'running':'paused';$('#rain').style.opacity=rainLevel/12;$('#tint').style.background='rgba('+(joy+interest>fear+sad?'255,190,90':anger>fear+sad?'208,101,75':'50,78,125')+','+Math.max(...a)/28+')'
 $('#shine').style.animationDuration=(8-(anger+fear)/4)+'s';$('#shine').style.opacity=calm/12+.25}
 const btn=(label,act,cls='',extra='')=>'<button type=button class="'+cls+'" onclick="'+act+'" '+extra+'>'+label+'</button>',go=n=>'render('+n+')',back=n=>'<div class=row>'+btn('‹ Назад',go(n))+btn('Закрыть','closeDraft()')+'</div>',head=t=>'<h1>'+t+'</h1>'
 function closeDraft(){if(!Object.keys(draft.feel).length||confirm('Закрыть без сохранения?')){fresh();render(0)}}
@@ -209,6 +261,149 @@ function needs(){return back(3)+head('В чём вы сейчас нуждает
 function persist(arr){try{localStorage.setItem(key,JSON.stringify(arr));entries=arr;return true}catch{alert('Не удалось записать изменения. Проверьте доступ к хранилищу.');return false}}
 function save(){if(!available){alert('Хранилище недоступно. Запись не сохранена.');return}if(!entries.length&&!confirm("Дневник хранится в этом браузере без шифрования. Сохранить запись?"))return;if(!Object.keys(draft.feel).length)return;let d=new Date();if(!persist([{...draft,id:+d,day:date(d),time:d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})},...entries]))return;selected=date(d);month=d;fresh();render(5)}
 function done(){return friend()+'<section class=glass>'+head('Запись сохранена')+'<p>Вы уделили немного времени себе. Этого достаточно.</p></section><div class=push></div>'+btn('Готово',go(0),'cta')+btn('Немного помочь себе',go(8),'glass')}
+// Local clock and calendar. A manual choice is preview-only.
+const seasons=['Зима','Весна','Лето','Осень'],phases=['Утро','День','Вечер','Ночь']
+let sceneOverride=[-1,-1],skyStamp='',sceneDay=''
+function localScene(now){
+ const h=now.getHours()
+ return [Math.floor(((now.getMonth()+1)%12)/3),h<6||h>=22?3:h<11?0:h<17?1:2]
+}
+function sceneArt(season,phase){
+ let seed=109+season*27
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ let s='<svg width="100%" height="100%" viewBox="0 0 400 820" preserveAspectRatio="none" aria-hidden="true">'
+ if(phase===3){
+  for(let i=0;i<76;i++)s+='<circle cx="'+random()*400+'" cy="'+random()*390+'" r="'+(.35+random()*.95)+'" fill="#fffbea" opacity="'+(.3+random()*.64)+'"/>'
+  s+='<g transform="translate(328 234)"><circle r="33" fill="#fffada" opacity=".08"/><circle r="25" fill="#fffada" opacity=".14"/><path d="M4 -17A18 18 0 1 0 18 6A16 16 0 0 1 4 -17" fill="#fff9db"/></g>'
+ }else if(phase===1){
+  s+='<circle cx="306" cy="221" r="36" fill="#fffbdc" opacity=".23"/><circle cx="306" cy="221" r="22" fill="#fffce4" opacity=".91"/>'
+ }
+ if(season===2&&phase!==3)s+='<path d="M29 260q8 -1 12 5q5 -7 13 -6m9 13q6 -1 9 4q3 -5 9 -5M52 248q4 0 6 3q3 -4 7 -3" fill="none" stroke="#283f50" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>'
+ // Fine sprays of foliage and blossom around the edges of the lake.
+ const pigments=[['#eef7ff','#fff','#d7e9f5'],['#ffcaD0','#fff3e8','#f19da9'],['#a6c371','#548671','#d7de83'],['#f4b246','#bb5134','#fbd47a']][season]
+ for(let side=0;side<2;side++){
+  s+='<g opacity="'+(phase===3?.55:.92)+'" transform="'+(side?'translate(400 75) scale(-1 1)':'translate(0 0)')+'">'
+  for(let j=0;j<5;j++){
+   const x=19+random()*64,y=368+j*20+random()*34
+   s+='<path d="M-4 530 Q0 '+(y+41)+' '+x+' '+y+'" stroke="'+(season?'#604232':'#69839b')+'" stroke-width="1.6" fill="none"/>'
+   for(let k=0;k<12;k++){
+    let t=.51+random()*.5,u=x*t*t-4*(1-t)**2,v=530*(1-t)**2+2*(1-t)*t*(y+41)+t*t*y
+    let a=k%2?1:-1,ex=u+a*(6+random()*10),ey=v-random()*18
+    s+='<path d="M'+u+' '+v+'L'+ex+' '+ey+'" stroke="#61504b" opacity=".68" fill="none"/>'
+    if(season===1){
+     s+='<g transform="translate('+ex+' '+ey+') scale('+(.4+random()*.53)+')">'
+     for(let l=0;l<5;l++)s+='<ellipse rx="2.9" ry="4" cy="-3.7" fill="'+pigments[l%2]+'" transform="rotate('+l*72+')"/>'
+     s+='<circle r="1.8" fill="#d68a58"/></g>'
+    }else s+='<ellipse cx="'+ex+'" cy="'+ey+'" rx="'+(season?3.5:4.5)+'" ry="'+(season?7:2)+'" fill="'+pigments[k%3]+'" transform="rotate('+(season?a*42:-13)+' '+ex+' '+ey+')" opacity=".93"/>'
+   }
+  }
+  s+='</g>'
+ }
+ s+='</svg>'
+ const counts=[32,13,9,15]
+ for(let i=0;i<counts[season];i++)s+='<i style="left:'+Math.round(random()*98)+'%;--offset:'+Math.round(random()*100)+'%;--size:'+(season===0?2+random()*4:season===2?3:5+random()*6)+'px;animation-delay:-'+random()*22+'s;animation-duration:'+(10+random()*12)+'s"></i>'
+ return s
+}
+function syncSky(now=new Date()){
+ const real=localScene(now),[season,phase]=real.map((x,i)=>sceneOverride[i]<0?x:sceneOverride[i]),stamp=season+'-'+phase
+ if(skyStamp!==stamp){
+  skyStamp=stamp
+  document.body.dataset.season=season;document.body.dataset.phase=phase
+  $('#skyArt').innerHTML=sceneArt(season,phase)
+ }
+ const info=$('#sceneInfo')
+ if(info)info.textContent=seasons[season]+' · '+phases[phase].toLowerCase()
+ if(sceneDay!==date(now)&&viewIndex===0)weather(entries.find(e=>e.day===date(now))?.feel||{})
+ sceneDay=date(now)
+}
+function skyChoices(){
+ return '<section class="glass skyChoices"><h3>Пейзаж</h3><p id="sceneInfo"></p>'+[seasons,phases].map((options,i)=>'<label>'+(i?'Время суток':'Время года')+'<select onchange="sceneOverride['+i+']=+this.value;syncSky()">'+['Авто',...options].map((w,j)=>'<option value="'+(j-1)+'" '+(sceneOverride[i]===j-1?'selected':'')+'>'+w+'</option>').join('')+'</select></label>').join('')+'<small>В режиме «Авто» пейзаж следует часам устройства и сезонам Северного полушария. Ручной выбор действует до закрытия приложения.</small></section>'
+}
+setInterval(()=>{if(!document.hidden)syncSky()},60000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSky()})
+window.addEventListener('pageshow',()=>syncSky())
+let dayView=0,weekEnd='',metric=''
+function shiftDay(key,offset){
+ const [y,m,d]=key.split('-').map(Number)
+ return new Date(y,m-1,d+offset,12)
+}
+function shiftKey(key,n){return date(shiftDay(key,n))}
+function average(values){return values.length?values.reduce((a,b)=>a+b,0)/values.length:null}
+function tempSignal(feel){
+ const signs=[1,-1,-1,-1,1,1]
+ const parts=[]
+ for(const [w,v] of Object.entries(feel)){
+  if(!v)continue
+  const dir=signs[family(w)]??(['Нежность','Надежда'].includes(w)?1:-1)
+  parts.push(v*dir)
+ }
+ return average(parts)
+}
+function summary(list,name=''){
+ const scores=list.map(e=>name?(e.feel[name]??null):tempSignal(e.feel)).filter(v=>v!==null)
+ let mean=average(scores)
+ return mean===null?null:Math.sign(mean)*Math.round(Math.abs(mean))
+}
+function degrees(t){return t===null?'—':(t>0?'+':'')+t+'°'}
+function conditions(t){
+ return t===null?'Нет оценки':t<=-7?'Ливень':t<=-3?'Дождь':t<0?'Пасмурно':t===0?'Переменная облачность':t<4?'С прояснениями':'Ясно'
+}
+function forecastIcon(t){
+ if(t===null)return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 20h10" stroke="#8295a1" stroke-width="2" stroke-linecap="round"/></svg>'
+ let s='<svg viewBox="0 0 40 40" aria-hidden="true">'
+ if(t>=0)s+='<g transform="'+(t<4?'translate(24 14) scale(.72)':'translate(20 20)')+'"><circle r="9" fill="#ffbe42" stroke="#ee9c21"/><path d="M0 -13v-4M0 13v4M13 0h4M-13 0h-4M9 9l3 3M-9 -9l-3 -3M-9 9l-3 3M9 -9l3 -3" stroke="#e89b25" stroke-width="2.6" stroke-linecap="round"/></g>'
+ if(t<4)s+='<path d="M10 27C0 27 0 14 10 14C13 1 30 6 30 15C40 15 39 27 31 27Z" fill="'+(t<=-7?'#516786':t<0?'#829bb6':'#bfd1dd')+'" stroke="#677f9c" stroke-width=".7"/>'
+ if(t<=-3)s+='<path d="M13 30l-3 6M22 30l-3 6M31 30l-3 6" stroke="#3a84b1" stroke-width="2.4" stroke-linecap="round"/>'
+ if(t<=-7)s+='<path d="M21 15l-6 9h5l-2 8 9-11h-6l3-6" fill="#ffe18f"/>'
+ return s+'</svg>'
+}
+function switchDiary(n){
+ dayView=n
+ if(n)weekEnd=shiftDay(selected,3)>shiftDay(today(),0)?today():shiftKey(selected,3)
+ if(n&&shiftDay(selected,0)>shiftDay(today(),0)){selected=today();weekEnd=selected}
+ month=shiftDay(selected,0);render(6)
+}
+function weekStep(n){
+ const end=shiftKey(weekEnd,n)
+ weekEnd=shiftDay(end,0)>shiftDay(today(),0)?today():end
+ selected=weekEnd;month=shiftDay(selected,0);render(6,true)
+}
+function pickDate(key){selected=key;month=shiftDay(key,0);render(6,true)}
+function weatherPanel(){
+ const days=Array.from({length:7},(_,i)=>shiftKey(weekEnd,i-6))
+ const groupsByDay=Object.fromEntries(days.map(k=>[k,[]])),labels=new Set()
+ for(const e of entries){
+  if(groupsByDay[e.day])groupsByDay[e.day].push(e)
+  for(const w in e.feel)if(e.feel[w])labels.add(w)
+ }
+ const options=[...labels].sort((a,b)=>a.localeCompare(b,'ru'))
+ if(!labels.has(metric))metric=''
+ const short=k=>shiftDay(k,0).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})
+ const rows=days.map(k=>({k,t:summary(groupsByDay[k]),v:summary(groupsByDay[k],metric)}))
+ const focus=rows.find(row=>row.k===selected)||rows[6],t=focus.t
+ let html='<section class="weatherPanel glass"><div class="row">'+btn('‹','weekStep(-7)','','aria-label="Предыдущие семь дней"')+'<b>'+short(days[0])+' — '+short(weekEnd)+'</b>'+btn('›','weekStep(7)','','aria-label="Следующие семь дней" '+(weekEnd===today()?'disabled':''))+'</div>'
+ html+='<div class="daySummary" aria-live="polite"><div class="thermo" aria-hidden="true"><i style="height:'+(t===null?0:8+(t+10)*4.3)+'%"></i></div><div><b>'+degrees(t)+'</b><span>'+short(focus.k)+' · '+conditions(t)+'</span></div>'+forecastIcon(t)+'</div>'
+ html+='<label class="row">График<select onchange="metric=this.value;render(6,true)"><option value="">Температура</option>'+options.map(w=>'<option '+(metric===w?'selected':'')+'>'+esc(w)+'</option>').join('')+'</select></label>'
+ const Y=v=>metric?121-v*10:71-v*5,X=i=>23+i*46
+ let lines='',dots='',axis=''
+ for(const n of (metric?[0,5,10]:[-10,0,10]))axis+='<path d="M0 '+Y(n)+'h322" stroke="'+(n===0?'#78959f':'#b4cbd0')+'" stroke-dasharray="3 4"/>'
+ rows.forEach(({v,k},i)=>{
+  if(v===null)return
+  const x=X(i),y=Y(v),last=rows[i-1]?.v
+  if(last!=null)lines+='<path d="M'+X(i-1)+' '+Y(last)+'L'+x+' '+y+'" stroke="#406f79" stroke-width="2.5" stroke-linecap="round"/>'
+  let color=metric?'#21716c':v<0?'#386ba0':v>0?'#bb621e':'#607789'
+  dots+='<circle cx="'+x+'" cy="'+y+'" r="'+(k===selected?6:4.5)+'" fill="'+color+'" stroke="white" stroke-width="1.8"/><text x="'+x+'" y="'+(y-10)+'" font-size="13" font-weight="650" fill="#1c3b50" text-anchor="middle">'+(metric?v:degrees(v))+'</text>'
+ })
+ html+='<div class="weekPlot"><svg role="img" aria-label="'+(metric?'Интенсивность от 1 до 10':'Температура от минус 10 до плюс 10')+'" viewBox="0 0 322 134">'+axis+lines+dots+'</svg>'
+ for(const {k,t,v} of rows){
+  const d=shiftDay(k,0),info=metric?(v===null?'нет отметки':v+' из 10'):degrees(t)
+  html+=btn('<span>'+d.toLocaleDateString('ru-RU',{weekday:'short'})+'</span><b>'+d.getDate()+'</b>'+forecastIcon(t),"pickDate('"+k+"')",k===selected?'currentDay':'','aria-pressed="'+(k===selected)+'" aria-label="'+short(k)+', '+conditions(t)+', '+info+'"')
+ }
+ html+='</div><small>'+(metric?'Линия показывает среднюю силу выбранного чувства от 1 до 10. Погода отражает все чувства дня.':'Коснитесь дня, чтобы увидеть записи ниже.')+'</small>'
+ if(!dots)html+='<p>За эти дни пока нет отметок для графика.</p>'
+ html+='<details><summary>Как считаются градусы?</summary><p>Это условная шкала от −10° до +10°. Радость, покой, интерес, их оттенки, нежность и надежда учитываются со знаком плюс. Остальные названные чувства — со знаком минус.</p><p>Сначала усредняем значения внутри записи, затем за день и округляем. Например, тревога 8/10 даёт −8°, а покой 6/10 на следующий день даёт +6°.</p><p>«Не знаю» и пропуски оставляем пустыми. У смешанных чувств среднее может быть близко к нулю. Ваше восприятие может отличаться от этой метафоры.</p></details>'
+ return html+'</section>'
+}
 function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);selected=date(month);render(6)}
 function removeEntry(id){if(confirm('Удалить запись?')&&persist(entries.filter(e=>e.id!==id)))render(6)}
 function card(e){return '<article class="glass entry"><small>'+esc(e.time)+'</small><h3>'+esc(Object.entries(e.feel).map(([w,v])=>w+(w==='Не знаю'?'':' '+v+'/10')).join(' · '))+'</h3>'+[...Object.entries(e.body),['Контекст',e.context],['Потребности',e.need]].filter(x=>x[1].length).map(([w,a])=>'<p>'+esc(w)+' — '+esc(a.join(', '))+'</p>').join('')+'<p>'+esc(e.note)+'</p>'+btn('Удалить','removeEntry('+Number(e.id)+')')+'</article>'}
@@ -351,16 +546,23 @@ function exportDay(){
 }
 function panelPrint(){document.querySelector('.pdfSheet')?.close();window.print()}
 
-function diary(){let y=month.getFullYear(),m=month.getMonth(),start=new Date(y,m,1),items=entries.filter(e=>e.day===selected),s=head('Дневник')+'<section class=glass><div class=row>'+btn('‹','move(-1)')+'<h3>'+start.toLocaleDateString('ru',{month:'long',year:'numeric'})+'</h3>'+btn('›','move(1)')+'</div><div class=grid>'+split('Пн|Вт|Ср|Чт|Пт|Сб|Вс').map(x=>'<b>'+x+'</b>').join('')+'<span></span>'.repeat((start.getDay()+6)%7)
-for(let i=1;i<=new Date(y,m+1,0).getDate();i++){let day=date(new Date(y,m,i)),e=entries.find(e=>e.day===day);s+=btn(i+(e?'<i style="filter:hue-rotate('+Math.max(0,groups.indexOf(Object.keys(e.feel)[0]))*17+'deg)"></i>':''),"selected='"+day+"';render(6)",selected===day?'on':'')}
-return s+'</div></section><h2>'+new Date(y,m,+selected.split('-')[2]).toLocaleDateString('ru',{day:'numeric',month:'long'})+'</h2>'+(items.length?items.map(card).join(''):'<p>Записей за этот день нет</p>')+(items.length?btn('Сохранить день в PDF','exportDay()','glass'):'')+'<div class=push></div>'+nav()}
+function diary(){let y=month.getFullYear(),m=month.getMonth(),start=new Date(y,m,1),items=entries.filter(e=>e.day===selected),s=head('Дневник')+'<div class="dayModes glass">'+btn('Календарь','switchDiary(0)',dayView?'':'on')+btn('Погода','switchDiary(1)',dayView?'on':'')+'</div>'
+if(dayView)s+=weatherPanel()
+else{
+s+='<section class=glass><div class=row>'+btn('‹','move(-1)')+'<h3>'+start.toLocaleDateString('ru',{month:'long',year:'numeric'})+'</h3>'+btn('›','move(1)')+'</div><div class=grid>'+split('Пн|Вт|Ср|Чт|Пт|Сб|Вс').map(x=>'<b>'+x+'</b>').join('')+'<span></span>'.repeat((start.getDay()+6)%7)
+const perDay=new Map()
+for(const e of entries){if(!perDay.has(e.day))perDay.set(e.day,[]);perDay.get(e.day).push(e)}
+for(let i=1;i<=new Date(y,m+1,0).getDate();i++){let day=date(new Date(y,m,i)),data=perDay.get(day);s+=btn(i+(data?forecastIcon(summary(data)):''),"selected='"+day+"';render(6)",selected===day?'on':'')}
+s+='</div></section>'
+}
+return s+'<h2>'+new Date(y,m,+selected.split('-')[2]).toLocaleDateString('ru',{day:'numeric',month:'long'})+'</h2>'+(items.length?items.map(card).join(''):'<p>Записей за этот день нет</p>')+(items.length?btn('Сохранить день в PDF','exportDay()','glass'):'')+'<div class=push></div>'+nav()}
 function about(){let stats={};for(let e of entries)for(let w in e.feel)stats[w]=(stats[w]||0)+1
-return head('Обо мне')+'<section class=glass><h3>Мои отметки · '+entries.length+'</h3>'+Object.entries(stats).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,n])=>'<div class=row><span>'+esc(w)+'</span><b>'+n+'</b></div>').join('')+'</section><div class=glass>Записи хранятся в этом браузере без шифрования. При очистке данных браузера они могут исчезнуть. Психолог не получает записи автоматически.</div>'+btn(still?'Включить движение':'Остановить движение','motion()','glass')+btn('Удалить все записи','clearDiary()')+'<div class=push></div>'+nav()}
+return head('Обо мне')+skyChoices()+'<section class=glass><h3>Мои отметки · '+entries.length+'</h3>'+Object.entries(stats).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,n])=>'<div class=row><span>'+esc(w)+'</span><b>'+n+'</b></div>').join('')+'</section><div class=glass>Записи хранятся в этом браузере без шифрования. При очистке данных браузера они могут исчезнуть. Психолог не получает записи автоматически.</div>'+btn(still?'Включить движение':'Остановить движение','motion()','glass')+btn('Удалить все записи','clearDiary()')+'<div class=push></div>'+nav()}
 function clearDiary(){if(confirm('Удалить все записи без возможности восстановления?')&&persist([])){fresh();render(7)}}
 function motion(){still=!still;try{localStorage.setItem(key+'motion',still?'off':'on')}catch{}render(7)}
 function practices(){let a=['Вернуться в настоящее','Побыть с чувством','Поддержать себя'],b=['Найдите глазами три предмета. Заметьте их цвет и форму. Какие звуки слышны рядом?','Попробуйте сказать «Сейчас я замечаю…» и назвать чувство. Можно дать ему немного времени.','Какие слова вы сказали бы другу в такой ситуации? Попробуйте обратиться с ними к себе.']
 return head('Что сейчас поможет?')+a.map((w,i)=>btn(w,'practice='+i+';render(8)',practice===i?'on':'glass')).join('')+(practice<0?'':'<p class=glass>'+b[practice]+'</p>')+'<div class=push></div>'+btn('Завершить',go(0),'cta')}
-function render(n,keep=false){if(n!==1)ring=-1;if(n===6&&viewIndex!==6){month=new Date();selected=today()}viewIndex=n;document.body.className=([0,5].includes(n)?'home ':'')+(still?'still':'');if(n===9)document.body.classList.add("library");if(n===1)document.body.classList.add('picking');weather(n>=1&&n<=4?draft.feel:entries.find(e=>e.day===today())?.feel||{});main.innerHTML=[home,wheel,bodyMap,context,needs,done,diary,about,practices,guide][n]();if(n===0)main.insertAdjacentHTML('beforeend',soundPanel());else main.insertAdjacentHTML('beforeend',btn('Выключить звук','setScene(0)','glass','id="quiet" '+(scene?'':'hidden')));if(!keep)window.scrollTo(0,0)}
+function render(n,keep=false){if(n!==1)ring=-1;if(n===6&&viewIndex!==6){month=new Date();selected=today();weekEnd=selected}viewIndex=n;document.body.className=([0,5].includes(n)?'home ':'')+(still?'still':'');if(n===9)document.body.classList.add("library");if(n===1)document.body.classList.add('picking');weather(n>=1&&n<=4?draft.feel:entries.find(e=>e.day===today())?.feel||{});main.innerHTML=[home,wheel,bodyMap,context,needs,done,diary,about,practices,guide][n]();if(n===0)main.insertAdjacentHTML('beforeend',soundPanel());else main.insertAdjacentHTML('beforeend',btn('Выключить звук','setScene(0)','glass','id="quiet" '+(scene?'':'hidden')));syncSky();if(!keep)window.scrollTo(0,0)}
 const messages=[
  ['hello','Меня зовут Кими. Коснитесь меня!'],
  ['peek','С моего берега видно, как меняется небо. А что видно с вашего?'],
