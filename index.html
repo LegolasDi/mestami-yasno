@@ -163,7 +163,58 @@ body:not(.home) #skyArt{display:none}
 .weatherPanel summary{padding:10px 6px;color:var(--pine);font-weight:650;text-align:center}
 .grid button svg{display:block;margin:auto;width:25px;height:25px}
 .grid button.on svg{background:#fffdf6;border-radius:10px}
-</style><div id=lake></div><div id=light></div><div id=skyArt aria-hidden=true></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main><footer>Создано ведущим клиническим психологом Калмыковым Дмитрием Алексеевичем</footer>
+
+:root{
+ --safeTop:max(env(safe-area-inset-top,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));
+ --safeBottom:max(env(safe-area-inset-bottom,0px),calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px)));
+ --edge:clamp(10px,4.4vw,18px);
+}
+main{
+ min-height:var(--tg-viewport-stable-height,100dvh);
+ padding:max(12px,var(--safeTop)) max(var(--edge),env(safe-area-inset-right,0px)) max(12px,var(--safeBottom)) max(var(--edge),env(safe-area-inset-left,0px));
+}
+footer{line-height:1.55;padding:15px 20px calc(15px + var(--safeBottom));font-size:13px;overflow-wrap:anywhere}
+.library nav{bottom:max(8px,var(--safeBottom))}
+.grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+main>*,nav button,.grid button,.weekPlot button{min-width:0}
+.weekPlot button svg,.grid button svg{max-width:100%}
+@media(max-width:375px){
+ .weatherPanel,.picking .focus{padding-inline:6px}
+ .weatherPanel>.row:first-child button{padding-inline:9px}
+ .grid button{padding-inline:0}
+ nav{gap:2px}
+ .dayModes button{padding-inline:7px}
+}
+@media(max-height:600px){
+ .home main{gap:5px}
+ .home .friend{gap:4px;margin-top:0}
+ .home .friend .kumi{width:125px}
+ .home h1{font-size:25px;margin-top:0}
+ .home .speech{padding:7px 12px;font-size:14px}
+ .home .cta{padding-block:11px;margin-bottom:0}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:540px){
+ body.landing main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto;gap:5px 12px;align-items:center;padding-block:max(5px,var(--safeTop)) max(5px,var(--safeBottom))}
+ .landing main>.row{grid-column:1/-1;padding:0}
+ .landing main>.push{display:none}
+ .landing main>h1{font-size:23px;margin:0}
+ .landing main>.friend{grid-column:2;grid-row:2/4;align-self:center;margin:0;gap:2px}
+ .landing .friend .kumi{width:clamp(82px,29vh,115px)}
+ .landing .speech{font-size:12px;padding:6px 9px}
+ .landing main>.cta{grid-column:1;grid-row:3;width:100%;margin:0;font-size:15px;padding:8px}
+ .landing nav{grid-column:1/-1;padding:2px}
+ .landing nav button{padding-block:3px}
+ .landing nav svg{height:21px}
+}
+@media (prefers-reduced-motion:no-preference){
+ body:not(.still):not([data-season="2"]) #skyArt i{top:0;animation-name:driftDown}
+ body[data-season="2"] #skyArt i{animation-name:glimmer}
+}
+@keyframes driftDown{0%{transform:translate3d(-12px,-5vh,0)}50%{transform:translate3d(18px,50vh,0) rotate(189deg)}100%{transform:translate3d(-6px,calc(100vh + 20px),0) rotate(371deg)}}
+html.idle *{animation-play-state:paused!important}
+html.economy .glass,html.economy .chips button,html.economy nav,html.economy #veil{backdrop-filter:none;background-color:#f5f8f4e8}
+html.economy #skyArt i:nth-child(2n){display:none}
+</style><div id=lake></div><div id=light></div><div id=skyArt aria-hidden=true></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main><footer>Создано ведущим клиническим психологом Калмыковым Дмитрием Алексеевичем в Лаборатории нейронаук Центра ментального здоровья сети клиник «Семейный доктор»</footer>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),key='mestami-yasno.v1',split=s=>s.split('|'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),date=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),today=()=>date(new Date)
 let entries=[],available=true,still=false
@@ -562,7 +613,7 @@ function clearDiary(){if(confirm('Удалить все записи без во
 function motion(){still=!still;try{localStorage.setItem(key+'motion',still?'off':'on')}catch{}render(7)}
 function practices(){let a=['Вернуться в настоящее','Побыть с чувством','Поддержать себя'],b=['Найдите глазами три предмета. Заметьте их цвет и форму. Какие звуки слышны рядом?','Попробуйте сказать «Сейчас я замечаю…» и назвать чувство. Можно дать ему немного времени.','Какие слова вы сказали бы другу в такой ситуации? Попробуйте обратиться с ними к себе.']
 return head('Что сейчас поможет?')+a.map((w,i)=>btn(w,'practice='+i+';render(8)',practice===i?'on':'glass')).join('')+(practice<0?'':'<p class=glass>'+b[practice]+'</p>')+'<div class=push></div>'+btn('Завершить',go(0),'cta')}
-function render(n,keep=false){if(n!==1)ring=-1;if(n===6&&viewIndex!==6){month=new Date();selected=today();weekEnd=selected}viewIndex=n;document.body.className=([0,5].includes(n)?'home ':'')+(still?'still':'');if(n===9)document.body.classList.add("library");if(n===1)document.body.classList.add('picking');weather(n>=1&&n<=4?draft.feel:entries.find(e=>e.day===today())?.feel||{});main.innerHTML=[home,wheel,bodyMap,context,needs,done,diary,about,practices,guide][n]();if(n===0)main.insertAdjacentHTML('beforeend',soundPanel());else main.insertAdjacentHTML('beforeend',btn('Выключить звук','setScene(0)','glass','id="quiet" '+(scene?'':'hidden')));syncSky();if(!keep)window.scrollTo(0,0)}
+function render(n,keep=false){if(n!==1)ring=-1;if(n===6&&viewIndex!==6){month=new Date();selected=today();weekEnd=selected}viewIndex=n;document.body.className=([0,5].includes(n)?'home ':'')+(still?'still':'');if(n===0)document.body.classList.add('landing');if(n===9)document.body.classList.add("library");if(n===1)document.body.classList.add('picking');weather(n>=1&&n<=4?draft.feel:entries.find(e=>e.day===today())?.feel||{});main.innerHTML=[home,wheel,bodyMap,context,needs,done,diary,about,practices,guide][n]();if(n===0)main.insertAdjacentHTML('beforeend',soundPanel());else main.insertAdjacentHTML('beforeend',btn('Выключить звук','setScene(0)','glass','id="quiet" '+(scene?'':'hidden')));syncSky();if(!keep)window.scrollTo(0,0)}
 const messages=[
  ['hello','Меня зовут Кими. Коснитесь меня!'],
  ['peek','С моего берега видно, как меняется небо. А что видно с вашего?'],
@@ -737,6 +788,8 @@ function guide(){
  return head('Об эмоциях')+'<input class="findWord" type="search" aria-label="Найти чувство" placeholder="Найти чувство" oninput="document.getElementById(\'gallery\').innerHTML=galleryCards(this.value)"><section id="gallery">'+galleryCards()+'</section><dialog id="meaning" aria-labelledby="wordTitle" onclick="if(event.target===this)this.close()"></dialog><details><summary>Источники</summary><a href="https://dictionary.apa.org/emotion" target="_blank" rel="noopener noreferrer">Словарь психологии APA</a> · <a href="https://mft.nhs.uk/camhs/advice/emotional-regulation/" target="_blank" rel="noopener noreferrer">Материалы NHS</a></details>'+nav()
 }
 
+if(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2||navigator.connection?.saveData)document.documentElement.classList.add('economy')
+document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('idle',document.hidden))
 render(0)
 function loadScene(file){
  const im=new Image()
@@ -754,7 +807,7 @@ Promise.allSettled([lakeReady,loadScene('kimi-v5.png')]).then(()=>{
 
 if(/tgWebApp(?:Data|Version|Platform)/.test(location.hash+location.search)||window.TelegramWebviewProxy||window.parent!==window){
  const sdk=document.createElement('script')
- sdk.onload=()=>{const app=window.Telegram?.WebApp;if(app?.initData){app.ready();app.expand()}}
+ sdk.onload=()=>{const app=window.Telegram?.WebApp;if(app){app.ready();app.expand()}}
  sdk.src='https://telegram.org/js/telegram-web-app.js?65';document.head.appendChild(sdk)
 }
 </script></html>
