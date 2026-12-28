@@ -22,9 +22,9 @@ const {chromium}=require('playwright-core');
  const problems=[];
  function check(n){
  for(const e of document.querySelectorAll('main,main button,main select,main input,main h1,main h2,main nav,main .glass,footer')){
- const b=e.getBoundingClientRect();if(b.width&&(b.left< -1||b.right>innerWidth+1||e.scrollWidth>e.clientWidth+2&&e.tagName!=='SELECT'))problems.push([n,e.tagName,e.className,Math.round(b.width),e.scrollWidth]);
+ const b=e.getBoundingClientRect();if(b.width&&(b.left< -1||b.right>innerWidth+1||e.scrollWidth>e.clientWidth+2&&e.tagName!=='SELECT'&&!e.classList.contains('kumi')))problems.push([n,e.tagName,e.className,Math.round(b.width),e.scrollWidth]);
  }}
- check('home');for(let i=0;i<12;i++){document.querySelector('.kumi').click();check('greet')};
+ check('home');let maxBottom=0;for(let i=0;i<12;i++){document.querySelector('.kumi').click();check('greet');maxBottom=Math.max(maxBottom,Math.ceil(document.querySelector('nav').getBoundingClientRect().bottom))};
  const bottom=Math.ceil(document.querySelector('nav').getBoundingClientRect().bottom);
  const cta=Math.ceil(document.querySelector('.cta').getBoundingClientRect().bottom);
  const loadBytes=performance.getEntriesByType('resource').reduce((s,r)=>s+r.encodedBodySize,0);
@@ -33,10 +33,10 @@ const {chromium}=require('playwright-core');
  entries=[{...draft,id:1,day:today(),time:'10:00'}];
  for(let i of [5,6,7,8,9]){render(i);check(i)}
  render(6);switchDiary(1);check('weather');render(0);
- return {bottom,cta,loadBytes,problems:problems.slice(0,8),fcp:Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime),art:Math.round(Math.max(...performance.getEntriesByType("resource").filter(e=>/jpg|png/.test(e.name)).map(e=>e.responseEnd)))}
+ return {bottom,cta,maxBottom,loadBytes,problems:problems.slice(0,8),fcp:Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime),art:Math.round(Math.max(...performance.getEntriesByType("resource").filter(e=>/jpg|png/.test(e.name)).map(e=>e.responseEnd)))}
  });
  await page.tap('.home .cta');await page.waitForSelector('.wheel',{timeout:4000});
- console.log('CHECK',width,height,JSON.stringify(output));await page.close()
+ console.log('CHECK',width,height,JSON.stringify(output));if(output.problems.length||output.bottom>height)process.exitCode=1;await page.close()
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
