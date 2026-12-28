@@ -1,0 +1,19 @@
+name: Mobile layout checks
+on:
+  push:
+    branches: [qa/android-layout-20261228]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run mobile Chrome checks
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.52.0
+          python3 -m http.server 8091 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node mobile-check.cjs
