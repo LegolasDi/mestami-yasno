@@ -111,7 +111,7 @@ nav button{font-weight:530}nav button.active{font-weight:710}
 .library #veil{background:#eff3f5dc;backdrop-filter:none}
 body:has(#meaning[open]){overflow:hidden}
 @media(max-width:355px){#gallery{gap:8px}.picCard span{font-size:min(15px,var(--label))}}
-</style><div id=lake></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main><footer>Создано ведущим клиническим психологом Калмыковым Дмитрием Алексеевичем</footer>
+.pdfSheet{max-height:86dvh;overscroll-behavior:contain;text-align:center}.pdfSheet p{margin:12px 0}.pdfSheet section{display:grid;gap:12px}.pdfSheet a{display:block;text-decoration:none;color:#174e48;padding:12px}.pdfSheet a.cta{color:white}.pdfSheet img{display:block;width:100%;height:auto;box-shadow:0 2px 12px #1e364823;-webkit-touch-callout:default;user-select:auto}.pdfSheet .row{position:sticky;top:0;background:#f4f7f6;z-index:1}@media print{.pdfSheet,.grid,#mist{display:none!important}}</style><div id=lake></div><div id=tint></div><div id=mist></div><div id=shine></div><div id=rain></div><div id=veil></div><main></main><footer>Создано ведущим клиническим психологом Калмыковым Дмитрием Алексеевичем</footer>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),key='mestami-yasno.v1',split=s=>s.split('|'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),date=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),today=()=>date(new Date)
 let entries=[],available=true,still=false
@@ -212,9 +212,148 @@ function done(){return friend()+'<section class=glass>'+head('Запись со�
 function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);selected=date(month);render(6)}
 function removeEntry(id){if(confirm('Удалить запись?')&&persist(entries.filter(e=>e.id!==id)))render(6)}
 function card(e){return '<article class="glass entry"><small>'+esc(e.time)+'</small><h3>'+esc(Object.entries(e.feel).map(([w,v])=>w+(w==='Не знаю'?'':' '+v+'/10')).join(' · '))+'</h3>'+[...Object.entries(e.body),['Контекст',e.context],['Потребности',e.need]].filter(x=>x[1].length).map(([w,a])=>'<p>'+esc(w)+' — '+esc(a.join(', '))+'</p>').join('')+'<p>'+esc(e.note)+'</p>'+btn('Удалить','removeEntry('+Number(e.id)+')')+'</article>'}
+
+// Local, paginated A4 export. Browser text rendering preserves Cyrillic and emoji.
+function buildPages(day,items){
+ const c=document.createElement('canvas'), w=1240,h=1754
+ c.width=w;c.height=h
+ const g=c.getContext('2d',{alpha:false}),pages=[]
+ const [yr,mo,dy]=day.split('-').map(Number)
+ const title=new Date(yr,mo-1,dy).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})
+ let y=0,stamp=''
+ function font(size,bold){g.font=(bold?'600 ':'400 ')+size+'px Manrope,Arial,sans-serif'}
+ function label(s,x,top,size,color='#21394a',bold=false){
+  font(size,bold);g.fillStyle=color;g.fillText(s,x,top)
+ }
+ function rule(top){g.fillStyle='#d3e1df';g.fillRect(88,top,w-176,2)}
+ function start(){
+  g.fillStyle='#fff';g.fillRect(0,0,w,h)
+  g.fillStyle='#e7f3f0';g.fillRect(0,0,w,210)
+  label('Местами ясно',88,70,31,'#1c5b53',true)
+  label('Дневник эмоций',88,154,55,'#153f41',true)
+  font(32,false);label(title,w-88-g.measureText(title).width,149,32)
+  rule(1634);label('Личная запись',88,1695,24,'#455d69')
+  label('Стр. '+(pages.length+1),1020,1695,24,'#455d69')
+  y=275
+ }
+ function finish(){
+  const jpg=c.toDataURL('image/jpeg',.92)
+  if(!jpg.startsWith('data:image/jpeg;base64,'))throw Error('JPEG')
+  pages.push(jpg)
+ }
+ function reserve(height){
+  if(y+height<=1600)return
+  finish();start();label(stamp+'   ·   продолжение',88,y,31,'#195b53',true);y+=66
+ }
+ function block(title,value){
+  if(!value)return
+  reserve(90);label(title,88,y,27,'#23685e',true);y+=46
+  const line=s=>{reserve(1);label(s,88,y,32);y+=46}
+  font(32,false)
+  for(const para of String(value).replace(/\r\n?/g,'\n').split('\n')){
+   let row=''
+   for(const part of para.split(/\s+/)){
+    const next=row?row+' '+part:part
+    if(g.measureText(next).width<=1060){row=next;continue}
+    if(row)line(row)
+    row=''
+    for(const char of part){
+     if(g.measureText(row+char).width>1060){line(row);row=''}
+     row+=char
+    }
+   }
+   line(row)
+  }
+  y+=17
+ }
+ start()
+ items.forEach((e,i)=>{
+  if(i&&y+194>1600){finish();start()}
+  else if(i){rule(y);y+=58}
+  stamp=e.time+'   ·   Запись '+(i+1)
+  label(stamp,88,y,34,'#194f49',true);y+=62
+  block('Чувства',Object.entries(e.feel).map(([s,n])=>n?s+' '+n+'/10':s).join('   ·   '))
+  block('Ощущения в теле',Object.entries(e.body).map(([s,a])=>s+' — '+a.join(', ')).join('\n'))
+  block('Контекст',e.context.join(', '))
+  block('Потребности',e.need.join(', '))
+  block('Заметка',e.note)
+ })
+ finish();c.width=c.height=1
+ return pages
+}
+function packDayPDF(pages){
+ const offsets=[0],chunks=[],enc=new TextEncoder()
+ let pos=0
+ function add(s){const b=typeof s==='string'?enc.encode(s):s;chunks.push(b);pos+=b.length}
+ function obj(id,s){offsets[id]=pos;add(id+' 0 obj\n'+s+'\n')}
+ add('%PDF-1.4\n%âãÏÓ\n')
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>\nendobj')
+ obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>\nendobj')
+ pages.forEach((url,i)=>{
+  const id=3+3*i,raw=atob(url.split(',')[1]),bytes=new Uint8Array(raw.length)
+  for(let k=0;k<raw.length;k++)bytes[k]=raw.charCodeAt(k)
+  obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /PageImage '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>\nendobj')
+  obj(id+1,'<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream')
+  add(bytes);add('\nendstream\nendobj\n')
+  const cmd='q 595 0 0 842 0 0 cm /PageImage Do Q\n'
+  obj(id+2,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'endstream\nendobj')
+ })
+ const start=pos
+ add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n')
+ for(const x of offsets.slice(1))add(String(x).padStart(10,'0')+' 00000 n \n')
+ add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
+ return new Blob(chunks,{type:'application/pdf'})
+}
+function exportDay(){
+ const day=selected,items=entries.filter(e=>e.day===day).reverse()
+ if(!items.length)return
+ const panel=document.createElement('dialog')
+ panel.className='pdfSheet'
+ panel.innerHTML='<div class="row"><h2>Дневник в PDF</h2><button aria-label="Закрыть">✕</button></div><p role="status">Готовим документ…</p><section></section>'
+ document.body.appendChild(panel)
+ const msg=panel.querySelector('p'),box=panel.querySelector('section')
+ let url
+ panel.querySelector('button').onclick=()=>panel.close()
+ panel.onclose=()=>{panel.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ panel.showModal()
+ setTimeout(()=>{
+  if(!panel.open)return
+  try{
+   const pages=buildPages(day,items),blob=packDayPDF(pages)
+   const name='Mestami-yasno-'+day.split('-').map(n=>n.padStart(2,'0')).join('-')+'.pdf'
+   url=URL.createObjectURL(blob)
+   let file,canShare=false
+   try{file=new File([blob],name,{type:'application/pdf'});canShare=!!navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))}catch{}
+   msg.textContent='Записей за день — '+items.length+'. Страниц — '+pages.length+'.'
+   if(canShare){
+    const share=document.createElement('button')
+    share.className='cta';share.textContent='Поделиться PDF'
+    share.onclick=async()=>{
+     try{await navigator.share({files:[file]})}
+     catch(err){if(err.name!=='AbortError')msg.textContent='Не удалось открыть меню. Попробуйте скачать PDF.'}
+    }
+    box.append(share)
+   }
+   const link=document.createElement('a')
+   link.href=url;link.download=name;link.textContent='Скачать PDF';link.className=canShare?'glass':'cta'
+   box.append(link)
+   const help=document.createElement('small')
+   help.textContent=canShare?'На iPhone выберите «Поделиться PDF» → «Сохранить в Файлы».':'Если скачивание недоступно, откройте PDF или удерживайте изображение страницы для сохранения.'
+   box.append(help)
+   const open=document.createElement('a')
+   open.href=url;open.target='_blank';open.rel='noopener';open.textContent='Открыть PDF'
+   box.append(open)
+   for(const [i,src] of pages.entries()){
+    const img=document.createElement('img');img.alt='Страница '+(i+1);img.loading='lazy';img.src=src;box.append(img)
+   }
+  }catch(err){msg.textContent='Не удалось создать PDF. Попробуйте ещё раз или воспользуйтесь печатью.';box.innerHTML=btn('Печать','panelPrint()','glass')}
+ },30)
+}
+function panelPrint(){document.querySelector('.pdfSheet')?.close();window.print()}
+
 function diary(){let y=month.getFullYear(),m=month.getMonth(),start=new Date(y,m,1),items=entries.filter(e=>e.day===selected),s=head('Дневник')+'<section class=glass><div class=row>'+btn('‹','move(-1)')+'<h3>'+start.toLocaleDateString('ru',{month:'long',year:'numeric'})+'</h3>'+btn('›','move(1)')+'</div><div class=grid>'+split('Пн|Вт|Ср|Чт|Пт|Сб|Вс').map(x=>'<b>'+x+'</b>').join('')+'<span></span>'.repeat((start.getDay()+6)%7)
 for(let i=1;i<=new Date(y,m+1,0).getDate();i++){let day=date(new Date(y,m,i)),e=entries.find(e=>e.day===day);s+=btn(i+(e?'<i style="filter:hue-rotate('+Math.max(0,groups.indexOf(Object.keys(e.feel)[0]))*17+'deg)"></i>':''),"selected='"+day+"';render(6)",selected===day?'on':'')}
-return s+'</div></section><h2>'+new Date(y,m,+selected.split('-')[2]).toLocaleDateString('ru',{day:'numeric',month:'long'})+'</h2>'+(items.length?items.map(card).join(''):'<p>Записей за этот день нет</p>')+(items.length?btn('Печать этого дня / PDF','window.print()','glass'):'')+'<div class=push></div>'+nav()}
+return s+'</div></section><h2>'+new Date(y,m,+selected.split('-')[2]).toLocaleDateString('ru',{day:'numeric',month:'long'})+'</h2>'+(items.length?items.map(card).join(''):'<p>Записей за этот день нет</p>')+(items.length?btn('Сохранить день в PDF','exportDay()','glass'):'')+'<div class=push></div>'+nav()}
 function about(){let stats={};for(let e of entries)for(let w in e.feel)stats[w]=(stats[w]||0)+1
 return head('Обо мне')+'<section class=glass><h3>Мои отметки · '+entries.length+'</h3>'+Object.entries(stats).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,n])=>'<div class=row><span>'+esc(w)+'</span><b>'+n+'</b></div>').join('')+'</section><div class=glass>Записи хранятся в этом браузере без шифрования. При очистке данных браузера они могут исчезнуть. Психолог не получает записи автоматически.</div>'+btn(still?'Включить движение':'Остановить движение','motion()','glass')+btn('Удалить все записи','clearDiary()')+'<div class=push></div>'+nav()}
 function clearDiary(){if(confirm('Удалить все записи без возможности восстановления?')&&persist([])){fresh();render(7)}}
